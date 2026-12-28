@@ -1,0 +1,28 @@
+{
+  "name": "binance-square-live",
+  "version": "1.1.0",
+  "description": "Binance Square 音频直播游客常驻挂机、主播开播自动监控与帖子浏览量增长本地看板",
+  "main": "binance_square_dashboard.js",
+  "scripts": {
+    "start": "node binance_square_dashboard.js",
+    "dashboard": "node binance_square_dashboard.js",
+    "clean": "node cleanup.js",
+    "test": "node binance_square_auto_hang.js --self-test && node binance_square_post_visit.js --self-test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "binance",
+    "binance-square",
+    "square-live",
+    "puppeteer",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^25.15.0",
+    "ws": "^8.22.0"
+  }
+}

@@ -1,0 +1,4101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>币安广场控制台 · Square Live Studio</title>
+<link rel="icon" type="image/jpeg" href="/logo.jpg">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('bsl_theme');
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  })();
+</script>
+<style>
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b0e14;
+    --surface: #121721;
+    --surface-2: #171e2b;
+    --surface-hover: #1c2434;
+    --inset: #0d1119;
+    --field: #0d121b;
+    --line: rgba(255, 255, 255, 0.075);
+    --line-strong: rgba(255, 255, 255, 0.15);
+    --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    --text: #eef2f8;
+    --text-2: #bac5d6;
+    --muted: #7b899e;
+
+    /* 统一品牌主色：Binance Gold */
+    --brand: #f0b90b;
+    --brand-hover: #f7c627;
+    --brand-ink: #171204;
+    --brand-dim: rgba(240, 185, 11, 0.13);
+    --brand-border: rgba(240, 185, 11, 0.35);
+    --brand-text: #f3c22b;
+
+    /* 语义状态色：柔和底色 + 高辨识度前景，告别刺眼荧光色块 */
+    --ok: #16c784;
+    --ok-text: #2ee59d;
+    --ok-dim: rgba(22, 199, 132, 0.13);
+    --ok-border: rgba(22, 199, 132, 0.32);
+
+    --warn: #f59e0b;
+    --warn-text: #fbbf24;
+    --warn-dim: rgba(245, 158, 11, 0.13);
+    --warn-border: rgba(245, 158, 11, 0.32);
+
+    --bad: #f43f5e;
+    --bad-text: #fda4af;
+    --bad-dim: rgba(244, 63, 94, 0.13);
+    --bad-border: rgba(244, 63, 94, 0.34);
+
+    --info: #38bdf8;
+    --info-text: #7dd3fc;
+    --info-dim: rgba(56, 189, 248, 0.12);
+    --info-border: rgba(56, 189, 248, 0.28);
+
+    --btn-sec: rgba(255, 255, 255, 0.055);
+    --btn-sec-hover: rgba(255, 255, 255, 0.1);
+    --log-bg: #080b10;
+    --log-text: #cbd5e1;
+    --log-time: #5f6e84;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.22);
+    --scroll-thumb: rgba(255, 255, 255, 0.15);
+    --scroll-thumb-hover: rgba(255, 255, 255, 0.28);
+
+    --sidebar-w: 344px;
+    --log-h: 172px;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", sans-serif;
+    --mono: "Cascadia Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --inset: #eef2f7;
+    --field: #f5f7fb;
+    --line: rgba(15, 23, 42, 0.085);
+    --line-strong: rgba(15, 23, 42, 0.17);
+    --sheen: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+    --text: #0f172a;
+    --text-2: #334155;
+    --muted: #64748b;
+
+    --brand: #eab308;
+    --brand-hover: #d9a306;
+    --brand-ink: #171204;
+    --brand-dim: rgba(234, 179, 8, 0.14);
+    --brand-border: rgba(202, 138, 4, 0.35);
+    --brand-text: #a16207;
+
+    --ok: #10b981;
+    --ok-text: #047857;
+    --ok-dim: rgba(16, 185, 129, 0.12);
+    --ok-border: rgba(16, 185, 129, 0.32);
+
+    --warn: #d97706;
+    --warn-text: #b45309;
+    --warn-dim: rgba(217, 119, 6, 0.12);
+    --warn-border: rgba(217, 119, 6, 0.3);
+
+    --bad: #e11d48;
+    --bad-text: #be123c;
+    --bad-dim: rgba(225, 29, 72, 0.1);
+    --bad-border: rgba(225, 29, 72, 0.28);
+
+    --info: #0284c7;
+    --info-text: #0369a1;
+    --info-dim: rgba(2, 132, 199, 0.1);
+    --info-border: rgba(2, 132, 199, 0.26);
+
+    --btn-sec: #eef2f7;
+    --btn-sec-hover: #e2e8f0;
+    --log-bg: #f8fafc;
+    --log-text: #1e293b;
+    --log-time: #64748b;
+
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --shadow-card: 0 3px 10px rgba(15, 23, 42, 0.04);
+    --scroll-thumb: rgba(15, 23, 42, 0.18);
+    --scroll-thumb-hover: rgba(15, 23, 42, 0.32);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html {
+    font-size: 13.5px;
+    height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+  *::-webkit-scrollbar { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+  body {
+    margin: 0;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    background: var(--bg);
+    font: 1rem/1.45 var(--font);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea {
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--btn-sec);
+    border-radius: var(--radius-sm);
+    padding: 6px 11px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+  }
+  button:hover:not(:disabled) {
+    background: var(--btn-sec-hover);
+    border-color: var(--line-strong);
+  }
+  button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  button.primary {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--brand);
+    font-weight: 700;
+  }
+  button.primary:hover:not(:disabled) {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+  button.danger {
+    background: var(--bad-dim);
+    color: var(--bad-text);
+    border-color: var(--bad-border);
+  }
+  button.danger:hover:not(:disabled) {
+    background: rgba(244, 63, 94, 0.22);
+    border-color: var(--bad);
+  }
+
+  input:not([type="checkbox"]):not([type="range"]),
+  textarea {
+    width: 100%;
+    background: var(--field);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    min-width: 0;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  input:not([type="checkbox"]):not([type="range"]):focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-dim);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 8.5rem;
+    font: 0.85rem/1.55 var(--mono);
+  }
+
+  /* ==================== 顶栏：品牌 + 居中视图导航 + 全局状态与操作 ==================== */
+  .topbar {
+    flex-shrink: 0;
+    min-height: 3.35rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--sheen);
+  }
+  .bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--inset);
+    color: var(--text-2);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .icon-btn svg { width: 15px; height: 15px; display: block; }
+
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #080b12;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  .brand-text { min-width: 0; }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-text .sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.73rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .view-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .view-nav button {
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 13px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .view-nav button:hover {
+    color: var(--text);
+    background: rgba(127, 140, 160, 0.08);
+  }
+  .view-nav button.on {
+    background: var(--brand);
+    color: var(--brand-ink);
+    font-weight: 700;
+  }
+  .nav-count {
+    font-size: 0.73rem;
+    line-height: 1.35;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(127, 140, 160, 0.18);
+    color: inherit;
+  }
+  .view-nav button.on .nav-count {
+    background: rgba(0, 0, 0, 0.16);
+  }
+
+  .bar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+  }
+  .status-chip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--inset);
+    border-radius: 999px;
+    padding: 4px 11px 4px 9px;
+    color: var(--text-2);
+    font-size: 0.79rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status-chip.clickable { cursor: pointer; }
+  .status-chip.clickable:hover { border-color: var(--line-strong); color: var(--text); }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .status-chip.is-live {
+    background: var(--ok-dim);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .status-chip.is-live .status-dot {
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgba(22, 199, 132, 0.2);
+  }
+  .status-chip.is-proxy {
+    background: var(--brand-dim);
+    border-color: var(--brand-border);
+    color: var(--brand-text);
+  }
+  .status-chip.is-proxy .status-dot { background: var(--brand); }
+
+  .bar-stop-btn {
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .donate-banner {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 6px 12px;
+    background: var(--brand-dim);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius);
+    color: var(--brand-text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: var(--sheen);
+  }
+  .donate-text {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+    word-break: break-all;
+  }
+  .donate-addr {
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--inset);
+    border: 1px solid var(--brand-border);
+    color: var(--text);
+    cursor: pointer;
+    user-select: all;
+  }
+  .donate-addr:hover {
+    border-color: var(--brand);
+  }
+  .donate-copy-btn {
+    flex-shrink: 0;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 7px;
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--brand);
+  }
+  .donate-copy-btn:hover:not(:disabled) {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+  .donate-copy-btn.is-copied {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #051b11;
+  }
+
+  /* ==================== 主工作台：左操作台 + 拖拽分隔 + 右监控舞台 ==================== */
+  .workbench {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 8px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  body.sidebar-collapsed .workbench {
+    grid-template-columns: 0px 0px minmax(0, 1fr);
+  }
+  body.sidebar-collapsed .side,
+  body.sidebar-collapsed .col-resizer {
+    display: none;
+  }
+
+  .col-resizer {
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+  .col-resizer::after {
+    content: "";
+    width: 2px;
+    height: 36px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    opacity: 0.45;
+    transition: height 0.15s, background-color 0.15s, opacity 0.15s;
+  }
+  .col-resizer:hover::after,
+  body.is-col-resizing .col-resizer::after {
+    height: 56%;
+    background: var(--brand);
+    opacity: 1;
+  }
+
+  /* ==================== 左侧操作台（仅放表单，严守 AGENTS.md 契约） ==================== */
+  .side {
+    min-width: 0;
+    min-height: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--sheen);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .side-tabs {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+    background: var(--inset);
+    border-bottom: 1px solid var(--line);
+  }
+  .side-tabs button {
+    position: relative;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 4px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .side-tabs button:hover {
+    color: var(--text);
+    background: rgba(127, 140, 160, 0.08);
+  }
+  .side-tabs button.on {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--line-strong);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  }
+  .side-tabs button.on::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 22%;
+    right: 22%;
+    height: 2px;
+    border-radius: 99px;
+    background: var(--brand);
+  }
+  .tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  .side-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 13px 13px 15px;
+  }
+  .form-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+  }
+  .pane-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pane-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pane-desc {
+    margin: 2px 0 0;
+    font-size: 0.77rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .field-sub {
+    font-size: 0.73rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /* 快捷档位胶囊：一键填数，告别反复手敲 */
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 1px;
+  }
+  .preset-chip {
+    padding: 2px 8px;
+    font-size: 0.74rem;
+    border-radius: 6px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .preset-chip:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+  }
+  .preset-chip.is-active {
+    color: var(--brand-text);
+    background: var(--brand-dim);
+    border-color: var(--brand-border);
+  }
+
+  /* 房间粘贴即时预览条 */
+  .room-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: var(--radius-sm);
+    background: var(--inset);
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+    min-width: 0;
+  }
+  .room-preview-main {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-2);
+  }
+  .room-preview-main b { color: var(--text); }
+
+  /* 高级参数折叠盒：保持主表单极简清爽 */
+  details.adv-box {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--inset);
+    overflow: hidden;
+  }
+  details.adv-box > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 7px 10px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  details.adv-box > summary::-webkit-details-marker { display: none; }
+  details.adv-box > summary::after {
+    content: "▾";
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+  details.adv-box[open] > summary {
+    border-bottom: 1px solid var(--line);
+  }
+  details.adv-box[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .adv-body {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 9px;
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--text-2);
+  }
+  .switch-row:hover { border-color: var(--line-strong); color: var(--text); }
+  .switch-row input[type="checkbox"] {
+    appearance: none;
+    width: 32px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border-radius: 99px;
+    background: rgba(127, 140, 160, 0.32);
+    position: relative;
+    flex: 0 0 32px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .switch-row input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.15s ease;
+  }
+  .switch-row input[type="checkbox"]:checked { background: var(--brand); }
+  .switch-row input[type="checkbox"]:checked::after {
+    transform: translateX(14px);
+    background: var(--brand-ink);
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .actions button { padding: 8px 12px; }
+
+  .hint-box {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--inset);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .hint-box.is-ok {
+    color: var(--ok-text);
+    background: var(--ok-dim);
+    border-color: var(--ok-border);
+  }
+  .hint-box.is-err {
+    color: var(--bad-text);
+    background: var(--bad-dim);
+    border-color: var(--bad-border);
+  }
+  .watch-edit-banner {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-dim);
+    border: 1px solid var(--brand-border);
+    color: var(--brand-text);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  #watchCancel { display: none; }
+  #watchModule.is-editing #watchCancel { display: inline-flex; justify-content: center; align-items: center; }
+  #watchModule.is-editing #watchInput { border-color: var(--brand); }
+
+  .error-banner {
+    margin: 0;
+    color: var(--bad-text);
+    background: var(--bad-dim);
+    border: 1px solid var(--bad-border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 0.81rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  /* ==================== 右侧主列：态势 KPI 条 + 自适应舞台 + 底部单流日志坞 ==================== */
+  .main-col {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kpi-strip {
+    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    box-shadow: var(--shadow-sm), var(--sheen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .kpi-card.clickable { cursor: pointer; }
+  .kpi-card.clickable:hover { border-color: var(--line-strong); background: var(--surface-2); }
+  .kpi-meta { min-width: 0; }
+  .kpi-label {
+    font-size: 0.74rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-value {
+    margin-top: 1px;
+    font-size: 1.12rem;
+    font-weight: 750;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-value small {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .kpi-tag {
+    flex-shrink: 0;
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .kpi-tag.is-ok { background: var(--ok-dim); border-color: var(--ok-border); color: var(--ok-text); }
+  .kpi-tag.is-brand { background: var(--brand-dim); border-color: var(--brand-border); color: var(--brand-text); }
+  .kpi-tag.is-info { background: var(--info-dim); border-color: var(--info-border); color: var(--info-text); }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 2px;
+  }
+
+  .panel-sec {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 11px 13px 13px;
+    box-shadow: var(--shadow-sm), var(--sheen);
+    min-width: 0;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    min-width: 0;
+  }
+  .section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .panel-sec h2 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sec-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+  .sec-badge.is-live {
+    background: var(--ok-dim);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .sec-quick-btn {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 7px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+
+  /* 响应式卡片矩阵 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 10px;
+    min-width: 0;
+  }
+  #watchBoard.grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21.5rem), 1fr));
+  }
+  #postGrid.grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+  .grid > .empty-bar {
+    grid-column: 1 / -1;
+  }
+  .empty-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: var(--inset);
+    border: 1px dashed var(--line-strong);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* ==================== 业务卡片体系（直播间 / 开播监控 / 帖子访问） ==================== */
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 12px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    position: relative;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--line-strong); }
+  .card.is-hanging, .card.is-packet, .card.is-valid, .card.is-watch-live {
+    border-color: rgba(22, 199, 132, 0.28);
+  }
+  .card.is-challenge, .card.is-reconnecting, .card.is-joining, .card.is-loading, .card.is-starting, .card.is-watch-unknown {
+    border-color: rgba(245, 158, 11, 0.28);
+  }
+  .card.is-error, .card.is-watch-off {
+    border-color: rgba(244, 63, 94, 0.3);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .card-identity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .card-avatar,
+  .cover-fallback,
+  .watch-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: var(--inset);
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .cover-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .watch-avatar {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--brand-dim), var(--inset));
+    border-color: var(--brand-border);
+    color: var(--brand-text);
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .card-titles {
+    min-width: 0;
+    flex: 1;
+  }
+  .card h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-subline {
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--text-2);
+    text-decoration: none;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    font-size: 0.73rem;
+    cursor: pointer;
+  }
+  .link-chip:hover { color: var(--brand-text); border-color: var(--brand-border); }
+
+  .card-head-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* 阶段状态胶囊（严守 AGENTS.md：watch-phase 绝不使用裸 .idle 类名，且独立不压缩） */
+  .phase {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 2px 9px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .phase.hanging, .phase.packet, .phase.valid {
+    background: var(--ok-dim);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .phase.challenge, .phase.reconnecting, .phase.joining, .phase.loading, .phase.starting {
+    background: var(--warn-dim);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+  }
+  .phase.error {
+    background: var(--bad-dim);
+    border-color: var(--bad-border);
+    color: var(--bad-text);
+  }
+
+  .watch-phase {
+    display: inline-block;
+    box-sizing: border-box;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+    width: max-content;
+    min-width: max-content;
+    max-width: none;
+    flex: 0 0 auto;
+    background: var(--inset);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .watch-phase.is-live { background: var(--ok-dim); border-color: var(--ok-border); color: var(--ok-text); }
+  .watch-phase.is-idle { background: var(--inset); border-color: var(--line); color: var(--muted); }
+  .watch-phase.is-off { background: var(--bad-dim); border-color: var(--bad-border); color: var(--bad-text); }
+  .watch-phase.is-unknown { background: var(--warn-dim); border-color: var(--warn-border); color: var(--warn-text); }
+
+  /* 直播间核心进房进度面板（一眼看清在房/目标与双层推进条） */
+  .progress-box {
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .progress-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .progress-primary {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .progress-primary strong {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--ok-text);
+    line-height: 1;
+  }
+  .progress-primary span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .progress-pct {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-2);
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+  .progress-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .progress-meta b { color: var(--text-2); font-weight: 650; }
+  .progress-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(127, 140, 160, 0.16);
+    overflow: hidden;
+  }
+  .progress-bar-got {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0%;
+    background: rgba(245, 158, 11, 0.38);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-bar-in {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0%;
+    background: var(--ok);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .blitz-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .blitz-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--brand-dim);
+    border: 1px solid var(--brand-border);
+    color: var(--brand-text);
+    font-weight: 700;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .blitz-detail {
+    color: var(--text-2);
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .delta-up {
+    color: var(--ok-text);
+    font-weight: 700;
+    margin-left: 2px;
+  }
+
+  /* 指标网格 */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+  }
+  .stats.watch-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .stats.post-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stat {
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px;
+    min-width: 0;
+  }
+  .stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.71rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat b {
+    display: block;
+    margin-top: 2px;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat.highlight b {
+    font-size: 1.08rem;
+    color: var(--brand-text);
+  }
+
+  /* 契约保留：.idle 为心跳帧新鲜度条（height: 6px） */
+  .idle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .idle-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .idle {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(127, 140, 160, 0.18);
+    overflow: hidden;
+  }
+  .idle span { display: block; height: 100%; width: 0; background: var(--ok); transition: width 0.25s ease; }
+  .idle.warn span { background: var(--warn); }
+  .idle.bad span { background: var(--bad); }
+
+  /* 实用型人数动态调控栏（精准步进 + 直接输入 + 缺口补齐，彻底修复旧滑块截断 100 的缺陷） */
+  .adjust-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--inset);
+    border: 1px solid var(--line);
+  }
+  .adjust-label {
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .adjust-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .adjust-controls button {
+    padding: 3px 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+  }
+  .adjust-controls input.adj-input {
+    width: 68px;
+    padding: 3px 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 6px;
+  }
+  .btn-replenish {
+    color: var(--brand-text);
+    border-color: var(--brand-border);
+    background: var(--brand-dim);
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .msg {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.77rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    flex: 1;
+    min-width: 10rem;
+  }
+  .event-line {
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--inset);
+    color: var(--text-2);
+    font-size: 0.74rem;
+    overflow-wrap: anywhere;
+  }
+  .watch-live-banner {
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--ok-dim);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .card-actions button {
+    padding: 4px 9px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+
+  .warnline {
+    margin: 0 0 9px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--warn-dim);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    font-size: 0.8rem;
+  }
+
+  /* ==================== 底部统一流式日志终端（全宽不折行 + 频道/关键词实时过滤） ==================== */
+  .row-resizer {
+    flex-shrink: 0;
+    height: 6px;
+    margin: -4px 0;
+    cursor: row-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    z-index: 5;
+  }
+  .row-resizer::after {
+    content: "";
+    width: 44px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    opacity: 0.5;
+    transition: width 0.15s, background-color 0.15s, opacity 0.15s;
+  }
+  .row-resizer:hover::after,
+  body.is-row-resizing .row-resizer::after {
+    width: 96px;
+    background: var(--brand);
+    opacity: 1;
+  }
+  body.logs-collapsed .row-resizer { display: none; }
+
+  .log-dock {
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm), var(--sheen);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .log-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    background: var(--inset);
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  body.logs-collapsed .log-toolbar { border-bottom: none; }
+
+  .log-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .log-tabs button {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    padding: 3px 9px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .log-tabs button:hover { color: var(--text); }
+  .log-tabs button.on {
+    background: var(--surface-2);
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+
+  .log-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .log-tools input.log-filter {
+    width: 165px;
+    padding: 3px 8px;
+    font-size: 0.77rem;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .log-tools button {
+    padding: 3px 9px;
+    font-size: 0.76rem;
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  .log-stream {
+    height: var(--log-h);
+    overflow-y: auto;
+    background: var(--log-bg);
+    padding: 7px 11px;
+    font: 0.82rem/1.58 var(--mono);
+    color: var(--log-text);
+  }
+  body.logs-collapsed .log-stream { display: none; }
+
+  .log-row {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 1px 0;
+    overflow-wrap: anywhere;
+  }
+  .log-ts {
+    color: var(--log-time);
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .log-ch {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 4px;
+    line-height: 1.45;
+    user-select: none;
+  }
+  .log-ch.ch-room { background: var(--ok-dim); color: var(--ok-text); }
+  .log-ch.ch-watch { background: var(--brand-dim); color: var(--brand-text); }
+  .log-ch.ch-post { background: var(--info-dim); color: var(--info-text); }
+  .log-txt { flex: 1; min-width: 0; }
+  .log-row.lv-ok .log-txt { color: var(--ok-text); }
+  .log-row.lv-warn .log-txt { color: var(--warn-text); }
+  .log-row.lv-err .log-txt { color: var(--bad-text); }
+
+  /* ==================== 响应式回退 ==================== */
+  @media (max-width: 1120px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    body {
+      height: auto;
+      min-height: 100dvh;
+      overflow-y: auto;
+    }
+    .topbar {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+    }
+    .view-nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      overflow-x: auto;
+      width: 100%;
+    }
+    .workbench {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .col-resizer, .row-resizer, #sidebarToggle { display: none; }
+    .stage { overflow: visible; }
+    .log-stream { height: 14rem; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="bar-left">
+    <button id="sidebarToggle" class="icon-btn" type="button" title="收起 / 展开左侧操作台">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <line x1="9" y1="3" x2="9" y2="21"></line>
+      </svg>
+    </button>
+    <div class="brand">
+      <img class="mark" src="/logo.jpg" alt="Logo">
+      <div class="brand-text">
+        <h1>币安广场生态控制台</h1>
+        <p class="sub">原版 4 步极速直通 · 单连接双频焊死保活（0 浏览器驻留） · 主播自动值守</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="view-nav" aria-label="主视图切换">
+    <button type="button" class="on" data-view="all">总览</button>
+    <button type="button" data-view="rooms">直播间 <span id="navRoomCount" class="nav-count">0</span></button>
+    <button type="button" data-view="watch">开播监控 <span id="navWatchCount" class="nav-count">0</span></button>
+    <button type="button" data-view="post">帖子访问 <span id="navPostCount" class="nav-count">0</span></button>
+  </nav>
+
+  <div class="bar-right">
+    <div id="proxyPill" class="status-chip clickable" title="点击配置 HTTP 代理池">
+      <span class="status-dot"></span>
+      <span id="proxyPillText">本机直连</span>
+    </div>
+    <div id="runPill" class="status-chip">
+      <span class="status-dot"></span>
+      <span id="runPillText">系统待命</span>
+    </div>
+    <button id="stopBtn" class="danger bar-stop-btn" type="button" disabled>全部停止</button>
+    <button id="themeToggle" class="icon-btn" type="button" title="切换深色 / 浅色主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="donate-banner" id="donateBanner">
+  <div class="donate-text">
+    <span>⚠️⚠️⚠️活不起了，求老板打赏：USDT · TRC20 ==</span>
+    <code class="donate-addr" id="donateAddr" title="点击复制 TRC20 地址">TPJSPviHoXFsPfnjzmTbAZxpJNYvkVGksR</code>
+    <span>⚠️⚠️⚠️</span>
+  </div>
+  <button id="copyDonateBtn" class="donate-copy-btn" type="button">复制 TRC20 地址</button>
+</div>
+
+<div class="workbench">
+  <!-- ==================== 左侧操作台：仅放 4 类配置表单（严守契约不在左侧画列表） ==================== -->
+  <aside class="side" id="sidePanel">
+    <div class="side-tabs" role="tablist">
+      <button type="button" class="on" data-form-tab="room">挂机</button>
+      <button type="button" data-form-tab="watch">监控<span id="watchEditDot" class="tab-dot" hidden></span></button>
+      <button type="button" data-form-tab="post">帖子</button>
+      <button type="button" data-form-tab="proxy">代理<span id="proxyTabDot" class="tab-dot" hidden></span></button>
+    </div>
+
+    <div class="side-body">
+      <!-- 1. 直播间挂机表单 -->
+      <section class="form-pane" id="roomModule" data-form-pane="room">
+        <div class="pane-head">
+          <div>
+            <h2 class="pane-title">新建直播间挂机</h2>
+            <p class="pane-desc">支持粘贴完整链接或分享文案，自动提取房间号</p>
+          </div>
+        </div>
+
+        <form id="form">
+          <div class="field">
+            <div class="field-head">
+              <span>房间链接 / 房间 ID</span>
+              <span id="parsedRoomHint" class="field-sub"></span>
+            </div>
+            <input id="roomId" value="" placeholder="粘贴音频直播链接或至少 6 位房间 ID" autocomplete="off">
+            <div id="roomPreview" class="room-preview" hidden>
+              <span id="roomPreviewText" class="room-preview-main"></span>
+              <span id="roomPreviewStatus" class="phase"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span id="threadLabel">目标游客人数</span>
+              <span class="field-sub">运行中可随时增减</span>
+            </div>
+            <input id="threads" value="100" inputmode="numeric" autocomplete="off">
+            <div class="presets" data-preset-for="threads">
+              <button type="button" class="preset-chip" data-val="50">50</button>
+              <button type="button" class="preset-chip" data-val="100">100</button>
+              <button type="button" class="preset-chip" data-val="300">300</button>
+              <button type="button" class="preset-chip" data-val="500">500</button>
+              <button type="button" class="preset-chip" data-val="1000">1000</button>
+            </div>
+          </div>
+
+          <div class="field" id="mintWrap">
+            <div class="field-head">
+              <span id="mintLabel">并发领票通道（1–24）</span>
+              <span class="field-sub">直连建议 8–12</span>
+            </div>
+            <input id="mint" value="8" inputmode="numeric" autocomplete="off">
+            <div class="presets" data-preset-for="mint">
+              <button type="button" class="preset-chip" data-val="6">稳妥 6</button>
+              <button type="button" class="preset-chip" data-val="10">直连 10</button>
+              <button type="button" class="preset-chip" data-val="16">代理 16</button>
+              <button type="button" class="preset-chip" data-val="24">满速 24</button>
+            </div>
+          </div>
+
+          <details class="adv-box">
+            <summary>高级运行参数（默认数据包无头常驻）</summary>
+            <div class="adv-body">
+              <div class="field">
+                <div class="field-head">
+                  <span>挂机时长（秒）</span>
+                  <span class="field-sub">0 = 播完自动停</span>
+                </div>
+                <input id="duration" value="0" inputmode="numeric" placeholder="0 表示持续挂到关播">
+              </div>
+              <label class="switch-row">
+                <span>数据包常驻模式（4 步直通 + 双频焊死保活）</span>
+                <input id="packet" type="checkbox" checked>
+              </label>
+              <label class="switch-row" id="parallelWrap">
+                <span>多通道并行领票</span>
+                <input id="parallel" type="checkbox" checked>
+              </label>
+              <label class="switch-row">
+                <span>显示有头浏览器窗口</span>
+                <input id="headed" type="checkbox">
+              </label>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button id="startBtn" class="primary" type="submit">启动挂机</button>
+          </div>
+        </form>
+
+        <p id="error" class="error-banner" hidden></p>
+        <p class="hint-box">同一房间在数据包模式下重复提交或使用卡片调数栏，无需重启进程即可实时增减在房人数。</p>
+      </section>
+
+      <!-- 2. 开播自动监控表单 -->
+      <section class="form-pane" id="watchModule" data-form-pane="watch" hidden>
+        <div class="pane-head">
+          <div>
+            <h2 class="pane-title">主播开播自动监控</h2>
+            <p class="pane-desc">24h 轮询主播状态，开播自动派游客，下播自动收队</p>
+          </div>
+        </div>
+
+        <form id="watchForm">
+          <input id="watchEditId" type="hidden" value="">
+          <p id="watchEditHint" class="watch-edit-banner" hidden></p>
+
+          <div class="field">
+            <div class="field-head">
+              <span>主播标识</span>
+              <span class="field-sub">主页链 / @用户名 / UID</span>
+            </div>
+            <input id="watchInput" value="" placeholder="粘贴主播广场主页、直播链接或用户名" autocomplete="off">
+          </div>
+
+          <div class="pair">
+            <div class="field">
+              <div class="field-head"><span id="watchThreadsLabel">派入游客数</span></div>
+              <input id="watchThreads" value="200" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><span id="watchMintLabel">并发通道</span></div>
+              <input id="watchMint" value="8" inputmode="numeric" autocomplete="off">
+            </div>
+          </div>
+          <div class="presets" data-preset-for="watchThreads">
+            <button type="button" class="preset-chip" data-val="100">100 人</button>
+            <button type="button" class="preset-chip" data-val="200">200 人</button>
+            <button type="button" class="preset-chip" data-val="500">500 人</button>
+            <button type="button" class="preset-chip" data-val="1000">1000 人</button>
+          </div>
+
+          <div class="pair">
+            <div class="field">
+              <div class="field-head"><span>探测间隔（秒）</span></div>
+              <input id="watchPoll" value="30" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><span>有效天数（0=永久）</span></div>
+              <input id="watchExpireDays" value="0" inputmode="numeric" placeholder="0 为永久" autocomplete="off">
+            </div>
+          </div>
+          <div class="presets" data-preset-for="watchExpireDays">
+            <button type="button" class="preset-chip" data-val="0">永久值守</button>
+            <button type="button" class="preset-chip" data-val="7">7 天</button>
+            <button type="button" class="preset-chip" data-val="15">15 天</button>
+            <button type="button" class="preset-chip" data-val="30">30 天</button>
+          </div>
+
+          <label class="switch-row">
+            <span>有头窗口领票（默认关闭）</span>
+            <input id="watchHeaded" type="checkbox">
+          </label>
+
+          <div class="actions">
+            <button id="watchStart" class="primary" type="submit">添加监控</button>
+            <button id="watchCancel" type="button">取消修改</button>
+          </div>
+        </form>
+
+        <p id="watchError" class="error-banner" hidden></p>
+        <p id="watchSummary" class="hint-box">尚未添加监控主播 · 右侧卡片支持随时检测、修改与启停。</p>
+      </section>
+
+      <!-- 3. 帖子浏览量访问表单 -->
+      <section class="form-pane" id="postModule" data-form-pane="post" hidden>
+        <div class="pane-head">
+          <div>
+            <h2 class="pane-title">帖子浏览量增长</h2>
+            <p class="pane-desc">逐次独立无痕环境 + 桌面指纹轮换，核对真实浏览量递增</p>
+          </div>
+        </div>
+
+        <form id="postForm">
+          <div class="field">
+            <div class="field-head">
+              <span>广场内容链接</span>
+              <span class="field-sub">短帖 / 长文 / 视频 / 回放</span>
+            </div>
+            <input id="postUrl" value="" placeholder="粘贴 /square/post/... 或 /cpos/ /cart/ /cvid/ /cspr/ 链接" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span id="postCountLabel">目标有效净增次数</span>
+            </div>
+            <input id="postCount" value="50" inputmode="numeric" autocomplete="off">
+            <div class="presets" data-preset-for="postCount">
+              <button type="button" class="preset-chip" data-val="10">10 次</button>
+              <button type="button" class="preset-chip" data-val="50">50 次</button>
+              <button type="button" class="preset-chip" data-val="100">100 次</button>
+              <button type="button" class="preset-chip" data-val="300">300 次</button>
+              <button type="button" class="preset-chip" data-val="500">500 次</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span id="postConcLabel">并发访问通道（1–12）</span>
+              <span class="field-sub">直连建议 2–4</span>
+            </div>
+            <input id="postConcurrency" value="3" inputmode="numeric" autocomplete="off">
+            <div class="presets" data-preset-for="postConcurrency">
+              <button type="button" class="preset-chip" data-val="1">串行 1</button>
+              <button type="button" class="preset-chip" data-val="3">直连 3</button>
+              <button type="button" class="preset-chip" data-val="6">代理 6</button>
+              <button type="button" class="preset-chip" data-val="10">高速 10</button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="postStart" class="primary" type="submit">开始访问</button>
+            <button id="postStop" class="danger" type="button" disabled>停止</button>
+          </div>
+        </form>
+
+        <p id="postError" class="error-banner" hidden></p>
+        <p id="postState" class="hint-box">待命中 · 启动后右侧实时展示有效增长进度。</p>
+      </section>
+
+      <!-- 4. 代理池表单 -->
+      <section class="form-pane" id="proxyModule" data-form-pane="proxy" hidden>
+        <div class="pane-head">
+          <div>
+            <h2 class="pane-title">HTTP 代理池配置</h2>
+            <p class="pane-desc">启用多 IP 分摊风控后，并发通道可拉满至 16–24</p>
+          </div>
+          <span id="proxyBadge" class="sec-badge">直连</span>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span>每行一条代理（留空保存即切回直连）</span>
+          </div>
+          <textarea id="proxyText" placeholder="host:port&#10;host:port:user:pass&#10;http://user:pass@host:port"></textarea>
+        </div>
+
+        <div class="actions">
+          <button id="proxySave" class="primary" type="button">保存并应用</button>
+          <button id="proxyClear" class="danger" type="button">清空切回直连</button>
+        </div>
+
+        <p id="proxyError" class="error-banner" hidden></p>
+        <p id="proxyPreview" class="hint-box">当前走本机网络直连。为保障安全，已保存的代理密码绝不回显。</p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- 左右拖拽条 -->
+  <div id="colResizer" class="col-resizer" title="拖动调节左侧栏宽度"></div>
+
+  <!-- ==================== 右侧主工作列：顶部态势条 + 动态卡片舞台 + 底部统一日志坞 ==================== -->
+  <div class="main-col">
+    <!-- 顶部全局态势 KPI -->
+    <div class="kpi-strip">
+      <div class="kpi-card clickable" data-jump-view="rooms">
+        <div class="kpi-meta">
+          <div class="kpi-label">活跃挂机房间</div>
+          <div class="kpi-value" id="kpiRoomsVal">0 <small>间</small></div>
+        </div>
+        <span class="kpi-tag" id="kpiRoomsTag">待命</span>
+      </div>
+
+      <div class="kpi-card clickable" data-jump-view="rooms">
+        <div class="kpi-meta">
+          <div class="kpi-label">实时在房游客</div>
+          <div class="kpi-value" id="kpiSeatsVal">0 <small>/ 0</small></div>
+        </div>
+        <span class="kpi-tag" id="kpiSeatsTag">0%</span>
+      </div>
+
+      <div class="kpi-card clickable" data-jump-view="watch">
+        <div class="kpi-meta">
+          <div class="kpi-label">主播开播监控</div>
+          <div class="kpi-value" id="kpiWatchVal">0 <small>位</small></div>
+        </div>
+        <span class="kpi-tag" id="kpiWatchTag">未配置</span>
+      </div>
+
+      <div class="kpi-card clickable" id="kpiProxyCard" title="点击管理代理池">
+        <div class="kpi-meta">
+          <div class="kpi-label">出网通道模式</div>
+          <div class="kpi-value" id="kpiProxyVal">本机直连</div>
+        </div>
+        <span class="kpi-tag" id="kpiProxyTag">默认</span>
+      </div>
+    </div>
+
+    <!-- 自适应卡片舞台：零废框占用 -->
+    <main class="stage" id="mainStage">
+      <!-- 1. 直播间挂机区 -->
+      <section class="panel-sec" id="secRooms">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2>直播间挂机</h2>
+            <span id="secRoomsBadge" class="sec-badge">空闲</span>
+          </div>
+          <button class="sec-quick-btn" type="button" data-open-form="room">+ 新建挂机</button>
+        </div>
+        <div id="warn" class="warnline" hidden></div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <!-- 2. 帖子访问区（总览模式下仅在运行中自动浮现，彻底消除常驻空虚线框） -->
+      <section class="panel-sec" id="secPost" hidden>
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2>帖子浏览量访问</h2>
+            <span id="secPostBadge" class="sec-badge">空闲</span>
+          </div>
+          <button class="sec-quick-btn" type="button" data-open-form="post">+ 访问帖子</button>
+        </div>
+        <div id="postGrid" class="grid"></div>
+      </section>
+
+      <!-- 3. 开播监控区（全宽多列舒展排布，仅在右侧 #watchBoard 渲染） -->
+      <section class="panel-sec" id="secWatch">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2>主播开播监控</h2>
+            <span id="secWatchBadge" class="sec-badge">0 位</span>
+          </div>
+          <button class="sec-quick-btn" type="button" data-open-form="watch">+ 添加主播</button>
+        </div>
+        <div id="watchBoard" class="grid"></div>
+      </section>
+    </main>
+
+    <!-- 上下拖拽条 -->
+    <div id="rowResizer" class="row-resizer" title="拖动调节日志面板高度"></div>
+
+    <!-- 底部单流结构化日志终端（告别三窄栏挤折行） -->
+    <section class="log-dock" id="logDock">
+      <div class="log-toolbar">
+        <div class="log-tabs">
+          <button type="button" class="on" data-log-tab="all">全部日志</button>
+          <button type="button" data-log-tab="room">直播间</button>
+          <button type="button" data-log-tab="watch">开播监控</button>
+          <button type="button" data-log-tab="post">帖子访问</button>
+        </div>
+        <div class="log-tools">
+          <input id="logFilterInput" class="log-filter" type="text" placeholder="过滤房间号 / 关键词…" autocomplete="off">
+          <button id="scrollLockBtn" type="button" title="点击恢复自动滚到底部">自动滚底: 开</button>
+          <button id="clearLogsBtn" type="button">清空</button>
+          <button id="toggleLogsBtn" type="button">收起日志</button>
+        </div>
+      </div>
+      <div id="logStream" class="log-stream"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const PHASE = {
+  starting: '启动中',
+  loading: '加载中',
+  challenge: '人机验证',
+  joining: '领票入组',
+  hanging: '网页常驻',
+  packet: '数据包常驻',
+  reconnecting: '重连补领',
+  error: '异常',
+  stopped: '已停止',
+};
+
+const POST_PHASE = {
+  opening: '访问中',
+  packet: '请求中',
+  challenge: '人机验证',
+  valid: '已完成',
+  error: '异常',
+  stopped: '已停止',
+};
+
+const roomIdInput = document.getElementById('roomId');
+const parsedRoomHint = document.getElementById('parsedRoomHint');
+const roomPreview = document.getElementById('roomPreview');
+const roomPreviewText = document.getElementById('roomPreviewText');
+const roomPreviewStatus = document.getElementById('roomPreviewStatus');
+const threadsInput = document.getElementById('threads');
+const durationInput = document.getElementById('duration');
+const headedInput = document.getElementById('headed');
+const packetInput = document.getElementById('packet');
+const parallelInput = document.getElementById('parallel');
+const mintInput = document.getElementById('mint');
+const parallelWrap = document.getElementById('parallelWrap');
+const mintWrap = document.getElementById('mintWrap');
+const startBtn = document.getElementById('startBtn');
+const stopBtn = document.getElementById('stopBtn');
+const errorBox = document.getElementById('error');
+
+const runPill = document.getElementById('runPill');
+const runPillText = document.getElementById('runPillText');
+const proxyPill = document.getElementById('proxyPill');
+const proxyPillText = document.getElementById('proxyPillText');
+const proxyTabDot = document.getElementById('proxyTabDot');
+const proxyBadge = document.getElementById('proxyBadge');
+const proxyText = document.getElementById('proxyText');
+const proxySave = document.getElementById('proxySave');
+const proxyClear = document.getElementById('proxyClear');
+const proxyPreview = document.getElementById('proxyPreview');
+const proxyError = document.getElementById('proxyError');
+
+const kpiRoomsVal = document.getElementById('kpiRoomsVal');
+const kpiRoomsTag = document.getElementById('kpiRoomsTag');
+const kpiSeatsVal = document.getElementById('kpiSeatsVal');
+const kpiSeatsTag = document.getElementById('kpiSeatsTag');
+const kpiWatchVal = document.getElementById('kpiWatchVal');
+const kpiWatchTag = document.getElementById('kpiWatchTag');
+const kpiProxyCard = document.getElementById('kpiProxyCard');
+const kpiProxyVal = document.getElementById('kpiProxyVal');
+const kpiProxyTag = document.getElementById('kpiProxyTag');
+
+const grid = document.getElementById('grid');
+const postGrid = document.getElementById('postGrid');
+const warnBox = document.getElementById('warn');
+const watchBoard = document.getElementById('watchBoard');
+const watchSummary = document.getElementById('watchSummary');
+const watchModule = document.getElementById('watchModule');
+const watchEditDot = document.getElementById('watchEditDot');
+const watchForm = document.getElementById('watchForm');
+const watchEditId = document.getElementById('watchEditId');
+const watchEditHint = document.getElementById('watchEditHint');
+const watchStart = document.getElementById('watchStart');
+const watchCancel = document.getElementById('watchCancel');
+const watchInput = document.getElementById('watchInput');
+const watchThreads = document.getElementById('watchThreads');
+const watchMint = document.getElementById('watchMint');
+const watchPoll = document.getElementById('watchPoll');
+const watchExpireDays = document.getElementById('watchExpireDays');
+const watchHeaded = document.getElementById('watchHeaded');
+const watchError = document.getElementById('watchError');
+
+const postUrlInput = document.getElementById('postUrl');
+const postCountInput = document.getElementById('postCount');
+const postConcInput = document.getElementById('postConcurrency');
+const postStart = document.getElementById('postStart');
+const postStop = document.getElementById('postStop');
+const postState = document.getElementById('postState');
+const postError = document.getElementById('postError');
+
+const secRooms = document.getElementById('secRooms');
+const secWatch = document.getElementById('secWatch');
+const secPost = document.getElementById('secPost');
+const navRoomCount = document.getElementById('navRoomCount');
+const navWatchCount = document.getElementById('navWatchCount');
+const navPostCount = document.getElementById('navPostCount');
+const secRoomsBadge = document.getElementById('secRoomsBadge');
+const secWatchBadge = document.getElementById('secWatchBadge');
+const secPostBadge = document.getElementById('secPostBadge');
+
+const logStream = document.getElementById('logStream');
+const logFilterInput = document.getElementById('logFilterInput');
+const scrollLockBtn = document.getElementById('scrollLockBtn');
+const toggleLogsBtn = document.getElementById('toggleLogsBtn');
+const clearLogsBtn = document.getElementById('clearLogsBtn');
+
+let lastWatchers = [];
+let watchPaintKey = '';
+let lastLogId = 0;
+let allLogsBuffer = [];
+let stickLog = true;
+let lastState = null;
+let maxThreadsLimit = 100000;
+let maxMintLimit = 24;
+const roomInfo = {};
+let cardKey = '';
+let postCardKey = '';
+let activePostCount = 0;
+
+let currentView = 'all';
+let currentFormTab = 'room';
+let currentLogTab = 'all';
+
+// ==================== 偏好持久化与工作台布局控制 ====================
+
+function syncStageVisibility() {
+  secRooms.hidden = !(currentView === 'all' || currentView === 'rooms');
+  secWatch.hidden = !(currentView === 'all' || currentView === 'watch');
+  if (currentView === 'post') {
+    secPost.hidden = false;
+  } else if (currentView === 'all') {
+    secPost.hidden = activePostCount === 0;
+  } else {
+    secPost.hidden = true;
+  }
+}
+
+function activateFormTab(tabName, expandSidebar = false) {
+  currentFormTab = tabName;
+  if (expandSidebar && document.body.classList.contains('sidebar-collapsed')) {
+    document.body.classList.remove('sidebar-collapsed');
+    try { localStorage.setItem('bsl_side_collapsed', '0'); } catch (e) {}
+  }
+  document.querySelectorAll('[data-form-tab]').forEach((btn) => {
+    btn.classList.toggle('on', btn.dataset.formTab === tabName);
+  });
+  document.querySelectorAll('[data-form-pane]').forEach((pane) => {
+    pane.hidden = pane.dataset.formPane !== tabName;
+  });
+}
+
+function activateView(viewName) {
+  currentView = viewName;
+  document.querySelectorAll('[data-view]').forEach((btn) => {
+    btn.classList.toggle('on', btn.dataset.view === viewName);
+  });
+  syncStageVisibility();
+  if (viewName === 'rooms') {
+    activateFormTab('room');
+    activateLogTab('room');
+  } else if (viewName === 'watch') {
+    activateFormTab('watch');
+    activateLogTab('watch');
+  } else if (viewName === 'post') {
+    activateFormTab('post');
+    activateLogTab('post');
+  } else {
+    activateLogTab('all');
+  }
+}
+
+function activateLogTab(logName) {
+  currentLogTab = logName;
+  document.querySelectorAll('[data-log-tab]').forEach((btn) => {
+    btn.classList.toggle('on', btn.dataset.logTab === logName);
+  });
+  applyLogFilter();
+}
+
+document.querySelector('.side-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-form-tab]');
+  if (btn) activateFormTab(btn.dataset.formTab);
+});
+
+document.querySelector('.view-nav').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-view]');
+  if (btn) activateView(btn.dataset.view);
+});
+
+document.querySelectorAll('[data-jump-view]').forEach((card) => {
+  card.addEventListener('click', () => activateView(card.dataset.jumpView));
+});
+
+kpiProxyCard.addEventListener('click', () => {
+  activateFormTab('proxy', true);
+  proxyText.focus();
+});
+
+proxyPill.addEventListener('click', () => {
+  activateFormTab('proxy', true);
+  proxyText.focus();
+});
+
+document.addEventListener('click', (e) => {
+  const openBtn = e.target.closest('[data-open-form]');
+  if (openBtn) {
+    const target = openBtn.dataset.openForm;
+    activateFormTab(target, true);
+    if (target === 'room') roomIdInput.focus();
+    else if (target === 'watch') watchInput.focus();
+    else if (target === 'post') postUrlInput.focus();
+    return;
+  }
+
+  const presetBtn = e.target.closest('.preset-chip[data-val]');
+  if (presetBtn) {
+    const wrap = presetBtn.closest('.presets[data-preset-for]');
+    if (!wrap) return;
+    const input = document.getElementById(wrap.dataset.presetFor);
+    if (!input) return;
+    input.value = presetBtn.dataset.val;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    syncPresetHighlights();
+  }
+});
+
+function syncPresetHighlights() {
+  document.querySelectorAll('.presets[data-preset-for]').forEach((wrap) => {
+    const input = document.getElementById(wrap.dataset.presetFor);
+    if (!input) return;
+    const cur = String(input.value).trim();
+    wrap.querySelectorAll('.preset-chip[data-val]').forEach((chip) => {
+      chip.classList.toggle('is-active', chip.dataset.val === cur);
+    });
+  });
+}
+['threads', 'mint', 'watchThreads', 'watchExpireDays', 'postCount', 'postConcurrency'].forEach((id) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', syncPresetHighlights);
+});
+
+function setLogsCollapsed(collapsed) {
+  document.body.classList.toggle('logs-collapsed', collapsed);
+  toggleLogsBtn.textContent = collapsed ? '展开日志' : '收起日志';
+  try { localStorage.setItem('bsl_logs_collapsed', collapsed ? '1' : '0'); } catch (e) {}
+}
+
+document.querySelector('.log-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-log-tab]');
+  if (!btn) return;
+  if (document.body.classList.contains('logs-collapsed')) setLogsCollapsed(false);
+  activateLogTab(btn.dataset.logTab);
+});
+
+toggleLogsBtn.addEventListener('click', () => {
+  setLogsCollapsed(!document.body.classList.contains('logs-collapsed'));
+});
+
+clearLogsBtn.addEventListener('click', () => {
+  allLogsBuffer = [];
+  logStream.replaceChildren();
+});
+
+function updateScrollLockUi() {
+  scrollLockBtn.textContent = stickLog ? '自动滚底: 开' : '自动滚底: 暂停';
+}
+
+scrollLockBtn.addEventListener('click', () => {
+  stickLog = true;
+  logStream.scrollTop = logStream.scrollHeight;
+  updateScrollLockUi();
+});
+
+logStream.addEventListener('scroll', () => {
+  stickLog = logStream.scrollHeight - logStream.scrollTop - logStream.clientHeight < 28;
+  updateScrollLockUi();
+});
+
+logFilterInput.addEventListener('input', () => applyLogFilter());
+
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+  const next = !document.body.classList.contains('sidebar-collapsed');
+  document.body.classList.toggle('sidebar-collapsed', next);
+  try { localStorage.setItem('bsl_side_collapsed', next ? '1' : '0'); } catch (e) {}
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  const next = cur === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('bsl_theme', next); } catch (e) {}
+});
+
+(function restorePrefs() {
+  try {
+    if (localStorage.getItem('bsl_side_collapsed') === '1') {
+      document.body.classList.add('sidebar-collapsed');
+    }
+    if (localStorage.getItem('bsl_logs_collapsed') === '1') {
+      setLogsCollapsed(true);
+    }
+    const savedW = Number(localStorage.getItem('bsl_side_w'));
+    if (savedW >= 290 && savedW <= 480) {
+      document.documentElement.style.setProperty('--sidebar-w', savedW + 'px');
+    }
+    const savedH = Number(localStorage.getItem('bsl_log_h'));
+    if (savedH >= 96 && savedH <= 420) {
+      document.documentElement.style.setProperty('--log-h', savedH + 'px');
+    }
+    const savedThreads = Number(localStorage.getItem('bsl_pref_threads'));
+    if (Number.isInteger(savedThreads) && savedThreads >= 1) {
+      threadsInput.value = String(savedThreads);
+    }
+    const savedMint = Number(localStorage.getItem('bsl_pref_mint'));
+    if (Number.isInteger(savedMint) && savedMint >= 1) {
+      mintInput.value = String(savedMint);
+    }
+  } catch (e) {}
+  syncPresetHighlights();
+})();
+
+(function initColResize() {
+  const handle = document.getElementById('colResizer');
+  handle.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault();
+    document.body.classList.add('is-col-resizing');
+    handle.setPointerCapture(ev.pointerId);
+    const onMove = (e) => {
+      const w = Math.max(290, Math.min(480, Math.round(e.clientX - 10)));
+      document.documentElement.style.setProperty('--sidebar-w', w + 'px');
+      try { localStorage.setItem('bsl_side_w', String(w)); } catch (err) {}
+    };
+    const onUp = () => {
+      document.body.classList.remove('is-col-resizing');
+      handle.removeEventListener('pointermove', onMove);
+      handle.removeEventListener('pointerup', onUp);
+      handle.removeEventListener('pointercancel', onUp);
+    };
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', onUp);
+    handle.addEventListener('pointercancel', onUp);
+  });
+})();
+
+(function initRowResize() {
+  const handle = document.getElementById('rowResizer');
+  handle.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault();
+    document.body.classList.add('is-row-resizing');
+    handle.setPointerCapture(ev.pointerId);
+    const startY = ev.clientY;
+    const startH = logStream.getBoundingClientRect().height || 172;
+    const onMove = (e) => {
+      const h = Math.max(96, Math.min(420, Math.round(startH + (startY - e.clientY))));
+      document.documentElement.style.setProperty('--log-h', h + 'px');
+      try { localStorage.setItem('bsl_log_h', String(h)); } catch (err) {}
+    };
+    const onUp = () => {
+      document.body.classList.remove('is-row-resizing');
+      handle.removeEventListener('pointermove', onMove);
+      handle.removeEventListener('pointerup', onUp);
+      handle.removeEventListener('pointercancel', onUp);
+    };
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', onUp);
+    handle.addEventListener('pointercancel', onUp);
+  });
+})();
+
+// ==================== 工具函数与房间输入即时预览 ====================
+
+function extractRoomIdClient(raw) {
+  const s = String(raw || '').trim();
+  if (/^\d{6,}$/.test(s)) return s;
+  const m =
+    s.match(/[?&]id=(\d{6,})/i) ||
+    s.match(/\/(?:audio|live|space)\/(\d{6,})/i) ||
+    s.match(/\/uni-qr\/cspa\/(\d{6,})/i) ||
+    s.match(/\b(\d{11,20})\b/);
+  return m ? m[1] : '';
+}
+
+function fmtLocalClock(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const ss = String(d.getSeconds()).padStart(2, '0');
+  return hh + ':' + mm + ':' + ss;
+}
+
+function fmtDurationSec(sec) {
+  if (sec == null || sec < 0) return '00:00';
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = Math.floor(sec % 60);
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+}
+
+function fmtExpireLeft(expireInSec, expireDays) {
+  if (!expireDays || expireInSec == null) return '永久';
+  if (expireInSec <= 0) return '即将到期';
+  const days = Math.floor(expireInSec / 86400);
+  const hours = Math.floor((expireInSec % 86400) / 3600);
+  if (days > 0) return '剩 ' + days + '天' + (hours ? hours + 'h' : '');
+  const mins = Math.max(1, Math.ceil(expireInSec / 60));
+  return hours > 0 ? ('剩 ' + hours + '小时') : ('剩 ' + mins + '分钟');
+}
+
+function fmt(n) {
+  if (n == null || n === '') return '—';
+  return String(n);
+}
+
+function copyTextWithFeedback(btn, text) {
+  if (!navigator.clipboard) return;
+  const orig = btn.textContent;
+  navigator.clipboard.writeText(String(text)).then(() => {
+    btn.textContent = '已复制';
+    setTimeout(() => { btn.textContent = orig; }, 1100);
+  }).catch(() => {});
+}
+
+let previewTimer = null;
+let previewSeq = 0;
+function scheduleRoomInputPreview() {
+  const raw = roomIdInput.value.trim();
+  const id = extractRoomIdClient(raw);
+  parsedRoomHint.textContent = id && raw !== id ? ('ID: ' + id) : '';
+  if (!id) {
+    roomPreview.hidden = true;
+    return;
+  }
+  const cached = roomInfo[id];
+  if (cached && cached.ok) {
+    paintRoomInputPreview(id, cached);
+  }
+  clearTimeout(previewTimer);
+  const seq = ++previewSeq;
+  previewTimer = setTimeout(async () => {
+    try {
+      const res = await fetch('/api/room?id=' + encodeURIComponent(id), { cache: 'no-store' });
+      const body = await res.json();
+      body.id = id;
+      roomInfo[id] = body;
+      if (seq !== previewSeq) return;
+      paintRoomInputPreview(id, body);
+      renderRooms();
+    } catch (e) {}
+  }, 280);
+}
+
+function paintRoomInputPreview(id, info) {
+  if (!info || extractRoomIdClient(roomIdInput.value) !== id) return;
+  roomPreview.hidden = false;
+  if (!info.ok) {
+    roomPreviewText.textContent = '房间 ' + id + ' · ' + (info.error || '暂未读到公开信息');
+    roomPreviewStatus.className = 'phase';
+    roomPreviewStatus.textContent = '未知';
+    return;
+  }
+  const hostPart = info.host ? (' · ' + info.host) : '';
+  const onlinePart = info.onlineCount != null ? (' · 在线 ' + info.onlineCount) : '';
+  roomPreviewText.textContent = '';
+  const bold = document.createElement('b');
+  bold.textContent = info.title || ('房间 ' + id);
+  roomPreviewText.append(bold, document.createTextNode(hostPart + onlinePart));
+  const isLive = info.liveStatus === '直播中';
+  roomPreviewStatus.className = 'phase ' + (isLive ? 'packet' : (info.liveStatus === '已结束' ? 'error' : ''));
+  roomPreviewStatus.textContent = info.liveStatus || '未知';
+}
+
+roomIdInput.addEventListener('input', scheduleRoomInputPreview);
+
+// ==================== 代理池状态渲染 ====================
+
+function renderProxyInfo(proxies) {
+  const count = proxies && Number(proxies.count) > 0 ? Number(proxies.count) : 0;
+  const masked = proxies && Array.isArray(proxies.masked) ? proxies.masked : [];
+  proxyPill.className = 'status-chip clickable' + (count ? ' is-proxy' : '');
+  proxyPillText.textContent = count ? ('代理池 ' + count + ' 条') : '本机直连';
+  proxyTabDot.hidden = count === 0;
+  proxyBadge.textContent = count ? (count + ' 条生效') : '直连';
+
+  kpiProxyVal.textContent = count ? ('代理池 ' + count + ' 条') : '本机直连';
+  kpiProxyTag.className = 'kpi-tag' + (count ? ' is-brand' : '');
+  kpiProxyTag.textContent = count ? '多 IP 分流' : '单 IP';
+
+  if (!count) {
+    proxyPreview.textContent = '当前走本机网络直连。为保障安全，已保存的代理密码绝不回显。';
+  } else {
+    const sample = masked.slice(0, 4).join(' · ') + (count > 4 ? (' 等共 ' + count + ' 条') : '');
+    proxyPreview.textContent = '已生效代理（脱敏）：' + sample;
+  }
+}
+
+function showError(text) {
+  errorBox.hidden = !text;
+  errorBox.textContent = text || '';
+}
+
+function idleClass(ms) {
+  if (ms == null) return '';
+  if (ms >= 30000) return 'bad';
+  if (ms >= 10000) return 'warn';
+  return '';
+}
+
+// ==================== 会话统计与直播间卡片渲染 ====================
+
+function summarizeSessions(sessions) {
+  const count = {};
+  const uids = [];
+  let joined = 0;
+  let reconnects = 0;
+  let sent = 0;
+  let recv = 0;
+  let opened = 0;
+  let closed = 0;
+  let worstIdle = null;
+  let resident = 0;
+  for (const session of sessions) {
+    const phase = session.phase || 'starting';
+    count[phase] = (count[phase] || 0) + 1;
+    if (session.visitorUid) uids.push(session.visitorUid);
+    if (session.joined) joined += 1;
+    reconnects += Number(session.reconnects) || 0;
+    const ws = session.ws || {};
+    sent += Number(ws.sent) || 0;
+    recv += Number(ws.recv) || 0;
+    opened += Number(ws.opened) || 0;
+    closed += Number(ws.closed) || 0;
+    if (ws.idleMs != null && (worstIdle == null || ws.idleMs > worstIdle)) worstIdle = ws.idleMs;
+    if (phase === 'packet' && session.message === '常驻心跳') resident += 1;
+  }
+  const holding = (count.packet || 0) + (count.hanging || 0);
+  const entered = holding;
+  const working = (count.starting || 0) + (count.loading || 0) + (count.joining || 0);
+  const reconnectingNow = count.reconnecting || 0;
+
+  let phase = 'stopped';
+  let phaseCount = 0;
+  for (const name of Object.keys(count)) {
+    if (count[name] > phaseCount) {
+      phase = name;
+      phaseCount = count[name];
+    }
+  }
+  if (count.challenge) phase = 'challenge';
+  else if (holding && count.packet) phase = 'packet';
+  else if (holding) phase = 'hanging';
+
+  const parts = [];
+  if (count.challenge) parts.push('待人工验证 ' + count.challenge);
+  if (holding) parts.push('常驻在房 ' + holding);
+  if (working) parts.push('领票入组中 ' + working);
+  if (reconnectingNow) parts.push('重连中 ' + reconnectingNow);
+  if (count.error) parts.push('异常 ' + count.error);
+  if (count.stopped) parts.push('已停 ' + count.stopped);
+
+  return {
+    total: sessions.length,
+    got: uids.length,
+    joined,
+    entered,
+    working,
+    reconnectingNow,
+    reconnects,
+    sent,
+    recv,
+    opened,
+    closed,
+    worstIdle,
+    phase,
+    holdLabel: resident && resident === (count.packet || 0) && holding > 0 ? '常驻在线' : '',
+    summary: parts.join(' · '),
+    dup: uids.length > 1 && new Set(uids).size < uids.length,
+  };
+}
+
+function taskOnPage(task) {
+  return !!(task && (task.running || task.stopping));
+}
+
+function roomItems() {
+  const tasks = lastState && Array.isArray(lastState.tasks) ? lastState.tasks : [];
+  return tasks.filter(taskOnPage).map((task) => ({ kind: 'task', roomId: String(task.roomId), task }));
+}
+
+function describeItem(item) {
+  const task = item.task;
+  const hang = task && task.hang;
+  const sessions = hang && Array.isArray(hang.sessions) ? hang.sessions : [];
+  const stats = sessions.length ? summarizeSessions(sessions) : null;
+  const room = roomInfo[item.roomId] || null;
+  const title = room && room.ok && room.title ? room.title : ('直播间 ' + item.roomId);
+  const cover = room && room.ok ? (room.cover || '') : '';
+  const host = room && room.ok ? (room.host || '') : '';
+  const liveStatus = room && room.ok
+    ? (room.liveStatus || '—')
+    : (room && room.error ? room.error : '同步中');
+  const onlineNum = room && room.ok && Number.isFinite(Number(room.onlineCount)) ? Number(room.onlineCount) : null;
+  const viewsNum = room && room.ok && Number.isFinite(Number(room.viewCount)) ? Number(room.viewCount) : null;
+  const baseOnline = task && Number.isFinite(Number(task.baselineOnline)) ? Number(task.baselineOnline) : null;
+  const baseViews = task && Number.isFinite(Number(task.baselineViews)) ? Number(task.baselineViews) : null;
+  const onlineDelta = (onlineNum != null && baseOnline != null && onlineNum > baseOnline) ? (onlineNum - baseOnline) : 0;
+  const viewsDelta = (viewsNum != null && baseViews != null && viewsNum > baseViews) ? (viewsNum - baseViews) : 0;
+  const online = onlineNum != null ? (String(onlineNum) + (onlineDelta > 0 ? (' (+' + onlineDelta + ')') : '')) : '—';
+  const views = viewsNum != null ? (String(viewsNum) + (viewsDelta > 0 ? (' (+' + viewsDelta + ')') : '')) : '—';
+
+  const target = task && Number.isInteger(Number(task.threads))
+    ? Number(task.threads)
+    : (stats ? stats.total : 0);
+  const entered = stats ? stats.entered : 0;
+  const got = stats ? stats.got : 0;
+  const pct = target > 0 ? Math.min(100, Math.round((entered / target) * 100)) : 0;
+  const gotPct = target > 0 ? Math.min(100, Math.round((got / target) * 100)) : 0;
+
+  const ka = hang && hang.keepalive && typeof hang.keepalive === 'object' ? hang.keepalive : null;
+  let blitzTag = '';
+  let blitzText = '';
+  if (task && task.packet !== false) {
+    const stillJoining = (ka && ka.stage === 'joining') || (entered < target && stats && (stats.working > 0 || stats.reconnectingNow > 0));
+    if (stillJoining) {
+      const conc = ka && ka.gateConcurrency ? ka.gateConcurrency : 8;
+      const gap = ka && ka.gateGapMs ? ka.gateGapMs : 120;
+      blitzTag = '⚡ 4步直通';
+      blitzText = '零预读满编进房中（' + conc + ' 并发 / ' + gap + 'ms 平滑握手闸）';
+    } else {
+      const chromeNote = (!ka || ka.chromeClosed !== false) ? ' · 领票浏览器已释放' : '';
+      blitzTag = '🔒 双频焊死';
+      blitzText = '5s Ping(101) + 10s 状态同步(1001/4303) · 30s 假死保护' + chromeNote;
+    }
+  }
+
+  let phaseName = '未启动';
+  let phaseClass = '';
+  if (task && !task.running && (task.error || (task.exitCode != null && task.exitCode !== 0))) {
+    phaseName = '异常';
+    phaseClass = 'error';
+  } else if (stats) {
+    phaseName = (entered < target && (stats.working > 0 || stats.reconnectingNow > 0) && stats.phase !== 'challenge')
+      ? ('进房中 ' + entered + '/' + target)
+      : (stats.holdLabel || PHASE[stats.phase] || stats.phase);
+    phaseClass = stats.phase;
+  } else if (task && task.running) {
+    phaseName = '初始化';
+    phaseClass = 'starting';
+  } else if (task) {
+    phaseName = '已停止';
+    phaseClass = 'stopped';
+  }
+
+  const idleMs = stats ? stats.worstIdle : null;
+  const sinceSec = task && task.running && task.startedAt ? Math.max(0, Math.round((Date.now() - task.startedAt) / 1000)) : null;
+
+  let summary = stats && stats.summary ? stats.summary : (task && task.running ? '正在启动领票引擎…' : '已停止');
+  if (task && task.error && !task.running) summary += ' · ' + task.error;
+
+  const structKey = [
+    item.roomId, title, cover, host, liveStatus,
+    task && task.packet === false ? 0 : 1,
+    task && task.running ? 1 : 0,
+    task && task.stopping ? 1 : 0,
+  ].join('|');
+
+  return {
+    roomId: item.roomId,
+    task,
+    stats,
+    target,
+    entered,
+    got,
+    pct,
+    gotPct,
+    title,
+    cover,
+    host,
+    liveStatus,
+    online,
+    views,
+    blitzTag,
+    blitzText,
+    phaseName,
+    phaseClass,
+    idleMs,
+    sinceSec,
+    summary,
+    structKey,
+  };
+}
+
+async function adjustThreads(roomId, nextThreads, forceReplenish = false) {
+  const tasks = lastState && Array.isArray(lastState.tasks) ? lastState.tasks : [];
+  const task = tasks.find((item) => String(item.roomId) === String(roomId));
+  if (!task || !task.running || task.stopping || task.packet === false) return;
+  const clamped = Math.max(1, Math.min(maxThreadsLimit, Math.round(Number(nextThreads) || 1)));
+  if (!forceReplenish && Number(task.threads) === clamped) return;
+  showError('');
+  try {
+    const res = await fetch('/api/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        roomId: String(roomId),
+        threads: clamped,
+        duration: 0,
+        headed: !!task.headed,
+        packet: true,
+        parallel: parallelInput ? !!parallelInput.checked : true,
+        mint: mintInput ? (Number(mintInput.value) || undefined) : undefined,
+      }),
+    });
+    const data = await res.json();
+    if (!data.ok) showError(data.error || '调整人数失败');
+  } catch (e) {
+    showError(e.message || '调整人数失败');
+  }
+  await refreshStatus();
+}
+
+function updateRoomCardDynamic(card, item) {
+  card.className = 'card is-' + (item.phaseClass || 'starting');
+  const phaseEl = card.querySelector('[data-role="phase"]');
+  if (phaseEl) {
+    phaseEl.className = 'phase ' + item.phaseClass;
+    phaseEl.textContent = item.phaseName;
+  }
+  const stopOnCard = card.querySelector('button[data-room]');
+  if (stopOnCard && item.task && item.task.running) {
+    stopOnCard.disabled = !!item.task.stopping;
+    stopOnCard.textContent = item.task.stopping ? '停止中…' : '停止';
+  }
+  const enteredEl = card.querySelector('[data-role="entered"]');
+  if (enteredEl) enteredEl.textContent = String(item.entered);
+  const targetEl = card.querySelector('[data-role="target"]');
+  if (targetEl) targetEl.textContent = '/ 目标 ' + item.target + ' 人';
+  const pctEl = card.querySelector('[data-role="pct"]');
+  if (pctEl) pctEl.textContent = item.pct + '%';
+  const onlineEl = card.querySelector('[data-role="online"]');
+  if (onlineEl) onlineEl.textContent = item.online;
+  const viewsEl = card.querySelector('[data-role="views"]');
+  if (viewsEl) viewsEl.textContent = item.views;
+  const elapsedEl = card.querySelector('[data-role="elapsed"]');
+  if (elapsedEl) elapsedEl.textContent = item.sinceSec != null ? fmtDurationSec(item.sinceSec) : '—';
+  const blitzTagEl = card.querySelector('[data-role="blitz-tag"]');
+  if (blitzTagEl) blitzTagEl.textContent = item.blitzTag || '🔒 双频焊死';
+  const blitzEl = card.querySelector('[data-role="blitz-text"]');
+  if (blitzEl) blitzEl.textContent = item.blitzText || '';
+
+  const barGot = card.querySelector('[data-role="bar-got"]');
+  if (barGot) barGot.style.width = item.gotPct + '%';
+  const barIn = card.querySelector('[data-role="bar-in"]');
+  if (barIn) barIn.style.width = item.pct + '%';
+
+  const s = item.stats;
+  const statMap = {
+    claim: s ? (s.got + ' / ' + s.joined) : '0 / 0',
+    active: s ? (s.working + ' / ' + s.reconnectingNow) : '0 / 0',
+    reconn: s ? String(s.reconnects) : '0',
+    frames: s ? (s.recv + ' / ' + s.sent) : '0 / 0',
+  };
+  card.querySelectorAll('.stat[data-k]').forEach((cell) => {
+    const b = cell.querySelector('b');
+    if (b && statMap[cell.dataset.k] != null) b.textContent = statMap[cell.dataset.k];
+  });
+
+  const idle = card.querySelector('.idle');
+  if (idle) {
+    idle.className = 'idle ' + idleClass(item.idleMs);
+    const bar = idle.querySelector('span');
+    if (bar) bar.style.width = item.idleMs == null ? '0%' : (Math.max(8, Math.min(100, 100 - item.idleMs / 300)) + '%');
+  }
+  const idleText = card.querySelector('[data-role="idle-text"]');
+  if (idleText) {
+    idleText.textContent = item.idleMs == null
+      ? '等待首帧回包'
+      : ('心跳间隔 ' + (item.idleMs / 1000).toFixed(1) + 's');
+  }
+
+  const adjInput = card.querySelector('input.adj-input');
+  if (adjInput && document.activeElement !== adjInput) {
+    adjInput.value = String(item.target);
+  }
+  const msgEl = card.querySelector('[data-role="msg"]');
+  if (msgEl) msgEl.textContent = item.summary;
+}
+
+function renderRooms() {
+  const items = roomItems().map(describeItem);
+  let totalEntered = 0;
+  let totalTarget = 0;
+  for (const it of items) {
+    totalEntered += it.entered;
+    totalTarget += it.target;
+  }
+  navRoomCount.textContent = String(items.length);
+  secRoomsBadge.className = 'sec-badge' + (items.length ? ' is-live' : '');
+  secRoomsBadge.textContent = items.length
+    ? (items.length + ' 间运行 · 在房 ' + totalEntered + ' / ' + totalTarget)
+    : '空闲';
+
+  kpiRoomsVal.innerHTML = items.length + ' <small>间</small>';
+  kpiRoomsTag.className = 'kpi-tag' + (items.length ? ' is-ok' : '');
+  kpiRoomsTag.textContent = items.length ? '运行中' : '待命';
+
+  kpiSeatsVal.innerHTML = totalEntered + ' <small>/ ' + totalTarget + '</small>';
+  const totalPct = totalTarget > 0 ? Math.min(100, Math.round((totalEntered / totalTarget) * 100)) : 0;
+  kpiSeatsTag.className = 'kpi-tag' + (totalEntered > 0 ? ' is-ok' : '');
+  kpiSeatsTag.textContent = totalPct + '%';
+
+  const dupIds = items.filter((item) => item.stats && item.stats.dup).map((item) => item.roomId);
+  warnBox.hidden = !dupIds.length;
+  warnBox.textContent = dupIds.length
+    ? ('告警：房间 ' + dupIds.join('、') + ' 检测到重复 visitorUid，请检查浏览器隔离状态。')
+    : '';
+
+  if (!items.length) {
+    cardKey = '';
+    grid.replaceChildren();
+    const empty = document.createElement('div');
+    empty.className = 'empty-bar';
+    const txt = document.createElement('span');
+    txt.textContent = '当前没有正在挂机的直播间 · 可在左侧手动发起，或由下方开播监控自动触发';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-quick-btn';
+    btn.dataset.openForm = 'room';
+    btn.textContent = '立即新建';
+    empty.append(txt, btn);
+    grid.appendChild(empty);
+    return;
+  }
+
+  const nextStructKey = items.map((it) => it.structKey).join('||');
+  if (nextStructKey === cardKey && grid.querySelector('.card')) {
+    for (const item of items) {
+      const card = [...grid.children].find((node) => node.dataset && node.dataset.room === item.roomId);
+      if (card) updateRoomCardDynamic(card, item);
+    }
+    return;
+  }
+
+  cardKey = nextStructKey;
+  grid.replaceChildren();
+  for (const item of items) {
+    const card = document.createElement('article');
+    card.className = 'card is-' + (item.phaseClass || 'starting');
+    card.dataset.room = item.roomId;
+
+    // 1. 头部：封面 + 标题/主播/快捷链接 + 状态胶囊 + 停止按钮
+    const head = document.createElement('div');
+    head.className = 'card-head';
+
+    const ident = document.createElement('div');
+    ident.className = 'card-identity';
+    if (item.cover) {
+      const img = document.createElement('img');
+      img.className = 'card-avatar';
+      img.alt = '';
+      img.src = item.cover;
+      ident.appendChild(img);
+    } else {
+      const fb = document.createElement('div');
+      fb.className = 'cover-fallback';
+      fb.textContent = 'LIVE';
+      ident.appendChild(fb);
+    }
+
+    const titles = document.createElement('div');
+    titles.className = 'card-titles';
+    const h3 = document.createElement('h3');
+    h3.textContent = item.title;
+    h3.title = item.title;
+
+    const sub = document.createElement('div');
+    sub.className = 'card-subline';
+    if (item.host) {
+      const hostSpan = document.createElement('span');
+      hostSpan.textContent = item.host;
+      sub.appendChild(hostSpan);
+    }
+    const copyChip = document.createElement('button');
+    copyChip.type = 'button';
+    copyChip.className = 'link-chip';
+    copyChip.dataset.copyRoom = item.roomId;
+    copyChip.textContent = '#' + item.roomId;
+    copyChip.title = '点击复制房间 ID';
+
+    const openLink = document.createElement('a');
+    openLink.className = 'link-chip';
+    openLink.href = 'https://www.binance.com/zh-CN/square/audio?id=' + encodeURIComponent(item.roomId);
+    openLink.target = '_blank';
+    openLink.rel = 'noopener noreferrer';
+    openLink.textContent = '打开直播间 ↗';
+
+    sub.append(copyChip, openLink);
+    titles.append(h3, sub);
+    ident.appendChild(titles);
+
+    const headRight = document.createElement('div');
+    headRight.className = 'card-head-right';
+    const phaseEl = document.createElement('span');
+    phaseEl.className = 'phase ' + item.phaseClass;
+    phaseEl.dataset.role = 'phase';
+    phaseEl.textContent = item.phaseName;
+    headRight.appendChild(phaseEl);
+
+    if (item.task && item.task.running) {
+      const stop = document.createElement('button');
+      stop.type = 'button';
+      stop.className = 'danger';
+      stop.style.padding = '3px 9px';
+      stop.style.fontSize = '0.76rem';
+      stop.dataset.room = item.roomId;
+      stop.disabled = !!item.task.stopping;
+      stop.textContent = item.task.stopping ? '停止中…' : '停止';
+      headRight.appendChild(stop);
+    }
+    head.append(ident, headRight);
+
+    // 2. 核心进房进度块
+    const prog = document.createElement('div');
+    prog.className = 'progress-box';
+    const progHead = document.createElement('div');
+    progHead.className = 'progress-head';
+
+    const progLeft = document.createElement('div');
+    progLeft.className = 'progress-primary';
+    const enteredStrong = document.createElement('strong');
+    enteredStrong.dataset.role = 'entered';
+    const targetSpan = document.createElement('span');
+    targetSpan.dataset.role = 'target';
+    const pctBadge = document.createElement('span');
+    pctBadge.className = 'progress-pct';
+    pctBadge.dataset.role = 'pct';
+    progLeft.append(enteredStrong, targetSpan, pctBadge);
+
+    const progRight = document.createElement('div');
+    progRight.className = 'progress-meta';
+    progRight.innerHTML = '<span>广场在线 <b data-role="online">—</b></span><span>场观 <b data-role="views">—</b></span><span>运行 <b data-role="elapsed">—</b></span>';
+
+    progHead.append(progLeft, progRight);
+
+    const track = document.createElement('div');
+    track.className = 'progress-track';
+    const barGot = document.createElement('div');
+    barGot.className = 'progress-bar-got';
+    barGot.dataset.role = 'bar-got';
+    const barIn = document.createElement('div');
+    barIn.className = 'progress-bar-in';
+    barIn.dataset.role = 'bar-in';
+    track.append(barGot, barIn);
+    prog.append(progHead, track);
+    if (item.task && item.task.packet !== false) {
+      const blitzStrip = document.createElement('div');
+      blitzStrip.className = 'blitz-strip';
+      const blitzTag = document.createElement('span');
+      blitzTag.className = 'blitz-tag';
+      blitzTag.dataset.role = 'blitz-tag';
+      blitzTag.textContent = item.blitzTag || '🔒 双频焊死';
+      const blitzDetail = document.createElement('span');
+      blitzDetail.className = 'blitz-detail';
+      blitzDetail.dataset.role = 'blitz-text';
+      blitzStrip.append(blitzTag, blitzDetail);
+      prog.appendChild(blitzStrip);
+    }
+
+    // 3. 四宫格明细（严格区分「当前重连路数」与「累计重连次数」）
+    const stats = document.createElement('div');
+    stats.className = 'stats';
+    for (const [label, key] of [
+      ['已领票 / 已入组', 'claim'],
+      ['领票中 / 重连中', 'active'],
+      ['累计重连次数', 'reconn'],
+      ['收帧 / 发帧', 'frames'],
+    ]) {
+      const cell = document.createElement('div');
+      cell.className = 'stat';
+      cell.dataset.k = key;
+      const sp = document.createElement('span');
+      sp.textContent = label;
+      const b = document.createElement('b');
+      b.textContent = '0';
+      cell.append(sp, b);
+      stats.appendChild(cell);
+    }
+
+    // 4. 动态人数精准调控条（仅数据包运行中展示）
+    let adjBar = null;
+    if (item.task && item.task.running && item.task.packet !== false) {
+      adjBar = document.createElement('div');
+      adjBar.className = 'adjust-bar';
+      const adjLbl = document.createElement('span');
+      adjLbl.className = 'adjust-label';
+      adjLbl.textContent = '在线调数';
+
+      const ctrls = document.createElement('div');
+      ctrls.className = 'adjust-controls';
+      for (const delta of [-100, -50, +50, +100]) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.adjDelta = String(delta);
+        b.dataset.adjRoom = item.roomId;
+        b.textContent = delta > 0 ? ('+' + delta) : String(delta);
+        ctrls.appendChild(b);
+      }
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.inputMode = 'numeric';
+      inp.className = 'adj-input';
+      inp.value = String(item.target);
+      inp.setAttribute('aria-label', '目标游客人数');
+
+      const applyBtn = document.createElement('button');
+      applyBtn.type = 'button';
+      applyBtn.dataset.adjApply = item.roomId;
+      applyBtn.textContent = '设定';
+
+      const repBtn = document.createElement('button');
+      repBtn.type = 'button';
+      repBtn.className = 'btn-replenish';
+      repBtn.dataset.adjReplenish = item.roomId;
+      repBtn.title = '对未满或异常退出的席位立即重新补领';
+      repBtn.textContent = '补齐';
+
+      inp.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          adjustThreads(item.roomId, Number(inp.value), false);
+        }
+      });
+
+      ctrls.append(inp, applyBtn, repBtn);
+      adjBar.append(adjLbl, ctrls);
+    }
+
+    // 5. 心跳健康条（保留 .idle 类契约）+ 底部摘要
+    const idleWrap = document.createElement('div');
+    idleWrap.className = 'idle-wrap';
+    const idleLbl = document.createElement('span');
+    idleLbl.className = 'idle-label';
+    idleLbl.dataset.role = 'idle-text';
+    const idle = document.createElement('div');
+    idle.className = 'idle';
+    idle.appendChild(document.createElement('span'));
+    idleWrap.append(idleLbl, idle);
+
+    const foot = document.createElement('div');
+    foot.className = 'card-foot';
+    const msg = document.createElement('p');
+    msg.className = 'msg';
+    msg.dataset.role = 'msg';
+    foot.appendChild(msg);
+
+    card.append(head, prog, stats);
+    if (adjBar) card.appendChild(adjBar);
+    card.append(idleWrap, foot);
+    updateRoomCardDynamic(card, item);
+    grid.appendChild(card);
+  }
+}
+
+grid.addEventListener('click', (event) => {
+  const copyBtn = event.target.closest('button[data-copy-room]');
+  if (copyBtn) {
+    copyTextWithFeedback(copyBtn, copyBtn.dataset.copyRoom);
+    return;
+  }
+  const deltaBtn = event.target.closest('button[data-adj-delta]');
+  if (deltaBtn) {
+    const roomId = deltaBtn.dataset.adjRoom;
+    const card = deltaBtn.closest('.card');
+    const inp = card ? card.querySelector('input.adj-input') : null;
+    const base = inp ? (Number(inp.value) || 0) : 0;
+    const next = Math.max(1, Math.min(maxThreadsLimit, base + Number(deltaBtn.dataset.adjDelta)));
+    if (inp) inp.value = String(next);
+    adjustThreads(roomId, next, false);
+    return;
+  }
+  const applyBtn = event.target.closest('button[data-adj-apply]');
+  if (applyBtn) {
+    const roomId = applyBtn.dataset.adjApply;
+    const card = applyBtn.closest('.card');
+    const inp = card ? card.querySelector('input.adj-input') : null;
+    if (inp) adjustThreads(roomId, Number(inp.value), false);
+    return;
+  }
+  const repBtn = event.target.closest('button[data-adj-replenish]');
+  if (repBtn) {
+    const roomId = repBtn.dataset.adjReplenish;
+    const card = repBtn.closest('.card');
+    const inp = card ? card.querySelector('input.adj-input') : null;
+    adjustThreads(roomId, inp ? Number(inp.value) : 1, true);
+    return;
+  }
+  const stopOnCard = event.target.closest('button[data-room]');
+  if (stopOnCard && !stopOnCard.disabled) {
+    stopOnCard.disabled = true;
+    stopOnCard.textContent = '停止中…';
+    stopRoom(stopOnCard.dataset.room).then((ok) => {
+      if (!ok && stopOnCard.isConnected) {
+        stopOnCard.disabled = false;
+        stopOnCard.textContent = '停止';
+      }
+    }).catch((e) => {
+      if (stopOnCard.isConnected) {
+        stopOnCard.disabled = false;
+        stopOnCard.textContent = '停止';
+      }
+      showError(e.message);
+    });
+  }
+});
+
+// ==================== 全局运行态与结构化日志流 ====================
+
+function classifyLogLevel(text) {
+  if (/失败|出错|错误|受限|超时|退出，代码 [1-9]|异常/.test(text)) return 'lv-err';
+  if (/\[验证\]|限流|429|补领|重连|退避|冷却/.test(text)) return 'lv-warn';
+  if (/常驻已连接|双频焊死保活|code=000000|已通过|成功|已开始访问/.test(text)) return 'lv-ok';
+  return '';
+}
+
+function channelMeta(ch) {
+  if (ch === 'watch') return { cls: 'ch-watch', label: '监控' };
+  if (ch === 'post') return { cls: 'ch-post', label: '帖子' };
+  return { cls: 'ch-room', label: '直播' };
+}
+
+function createLogRowNode(item) {
+  const row = document.createElement('div');
+  const lvl = classifyLogLevel(item.line || '');
+  row.className = 'log-row' + (lvl ? (' ' + lvl) : '');
+  row.dataset.ch = item.channel || 'room';
+  row.dataset.raw = String(item.line || '').toLowerCase();
+
+  const ts = document.createElement('span');
+  ts.className = 'log-ts';
+  ts.textContent = fmtLocalClock(item.at);
+
+  const meta = channelMeta(item.channel);
+  const badge = document.createElement('span');
+  badge.className = 'log-ch ' + meta.cls;
+  badge.textContent = meta.label;
+
+  const txt = document.createElement('span');
+  txt.className = 'log-txt';
+  txt.textContent = item.line;
+
+  row.append(ts, badge, txt);
+  return row;
+}
+
+function rowMatchesFilter(row, chTab, kw) {
+  if (chTab !== 'all' && row.dataset.ch !== chTab) return false;
+  if (kw && (!row.dataset.raw || row.dataset.raw.indexOf(kw) < 0)) return false;
+  return true;
+}
+
+function applyLogFilter() {
+  const kw = logFilterInput.value.trim().toLowerCase();
+  for (const row of logStream.children) {
+    row.hidden = !rowMatchesFilter(row, currentLogTab, kw);
+  }
+  if (stickLog) logStream.scrollTop = logStream.scrollHeight;
+}
+
+function appendLogs(lines) {
+  const fresh = (lines || []).filter((item) => item.id > lastLogId);
+  if (!fresh.length) return;
+  lastLogId = fresh[fresh.length - 1].id;
+  const kw = logFilterInput.value.trim().toLowerCase();
+
+  const frag = document.createDocumentFragment();
+  for (const item of fresh) {
+    allLogsBuffer.push(item);
+    const node = createLogRowNode(item);
+    node.hidden = !rowMatchesFilter(node, currentLogTab, kw);
+    frag.appendChild(node);
+  }
+  logStream.appendChild(frag);
+
+  while (allLogsBuffer.length > 600) allLogsBuffer.shift();
+  while (logStream.childNodes.length > 600) logStream.removeChild(logStream.firstChild);
+  if (stickLog) logStream.scrollTop = logStream.scrollHeight;
+}
+
+function renderRun(state) {
+  lastState = state || { running: false, tasks: [] };
+  const tasks = Array.isArray(lastState.tasks) ? lastState.tasks : [];
+  const running = tasks.filter((task) => task.running);
+  startBtn.disabled = false;
+  stopBtn.disabled = running.length === 0;
+  stopBtn.textContent = running.length && running.every((task) => task.stopping) ? '正在停止…' : '全部停止';
+
+  runPill.className = 'status-chip' + (running.length ? ' is-live' : '');
+  runPillText.textContent = running.length ? ('运行中 ' + running.length + ' 间') : '系统待命';
+
+  if (lastState.proxies) renderProxyInfo(lastState.proxies);
+  renderPost(state);
+  renderPostCards(state);
+  renderRooms();
+}
+
+let statusRefreshFlight = null;
+let statusRefreshQueued = false;
+async function refreshStatus(force = false) {
+  if (statusRefreshFlight) {
+    if (force) statusRefreshQueued = true;
+    await statusRefreshFlight;
+    if (!statusRefreshQueued) return;
+  }
+  statusRefreshQueued = false;
+  statusRefreshFlight = (async () => {
+    const res = await fetch('/api/status', { cache: 'no-store' });
+    const state = await res.json();
+    const known = new Set(Object.keys(roomInfo));
+    renderRun(state);
+    appendLogs(state.logs || []);
+    const tasks = (state.tasks || []).filter(taskOnPage);
+    const missing = tasks.some((task) => !known.has(String(task.roomId)));
+    if (missing) await refreshRooms();
+  })().finally(() => {
+    statusRefreshFlight = null;
+  });
+  await statusRefreshFlight;
+  if (statusRefreshQueued) return refreshStatus(false);
+}
+
+let roomFetchToken = 0;
+async function refreshRooms() {
+  const token = ++roomFetchToken;
+  const ids = [];
+  const tasks = lastState && Array.isArray(lastState.tasks) ? lastState.tasks.filter(taskOnPage) : [];
+  for (const task of tasks) {
+    const id = String(task.roomId);
+    if (!ids.includes(id)) ids.push(id);
+  }
+  const previewId = extractRoomIdClient(roomIdInput.value);
+  if (previewId && !ids.includes(previewId)) ids.push(previewId);
+
+  if (!ids.length) {
+    renderRooms();
+    return;
+  }
+  await Promise.all(ids.map(async (id) => {
+    try {
+      const res = await fetch('/api/room?id=' + encodeURIComponent(id), { cache: 'no-store' });
+      const body = await res.json();
+      body.id = id;
+      roomInfo[id] = body;
+    } catch (e) {
+      roomInfo[id] = { id, ok: false, error: e.message || '房间信息读取失败' };
+    }
+  }));
+  if (token !== roomFetchToken) return;
+  if (previewId && roomInfo[previewId]) paintRoomInputPreview(previewId, roomInfo[previewId]);
+  renderRooms();
+}
+
+async function stopRoom(roomId) {
+  showError('');
+  const res = await fetch('/api/stop', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ roomId }),
+  });
+  const data = await res.json();
+  if (!data.ok) showError(data.error || '停止失败');
+  await refreshStatus(true);
+  return !!data.ok;
+}
+
+let threadsEdited = false;
+let mintEdited = false;
+threadsInput.addEventListener('input', () => {
+  threadsEdited = true;
+  const n = Number(threadsInput.value);
+  if (Number.isInteger(n) && n >= 1) {
+    try { localStorage.setItem('bsl_pref_threads', String(n)); } catch (e) {}
+  }
+});
+mintInput.addEventListener('input', () => {
+  mintEdited = true;
+  const n = Number(mintInput.value);
+  if (Number.isInteger(n) && n >= 1) {
+    try { localStorage.setItem('bsl_pref_mint', String(n)); } catch (e) {}
+  }
+});
+
+function syncMintUi() {
+  const packetOn = packetInput.checked;
+  parallelWrap.hidden = !packetOn;
+  mintWrap.hidden = !packetOn || !parallelInput.checked;
+}
+packetInput.addEventListener('change', syncMintUi);
+parallelInput.addEventListener('change', syncMintUi);
+syncMintUi();
+
+async function loadConfig() {
+  const res = await fetch('/api/config', { cache: 'no-store' });
+  const cfg = await res.json();
+  if (Number.isInteger(cfg.maxThreads) && cfg.maxThreads >= 1) maxThreadsLimit = cfg.maxThreads;
+  if (Number.isInteger(cfg.maxMint) && cfg.maxMint >= 1) maxMintLimit = cfg.maxMint;
+
+  const threadLabel = document.getElementById('threadLabel');
+  if (threadLabel && cfg.maxThreads) threadLabel.textContent = '目标游客人数（1–' + cfg.maxThreads + '）';
+  const mintLabel = document.getElementById('mintLabel');
+  if (mintLabel && cfg.maxMint) mintLabel.textContent = '并发领票通道（1–' + cfg.maxMint + '）';
+  const watchThreadsLabel = document.getElementById('watchThreadsLabel');
+  if (watchThreadsLabel && cfg.maxThreads) watchThreadsLabel.textContent = '派入游客数';
+  const watchMintLabel = document.getElementById('watchMintLabel');
+  if (watchMintLabel && cfg.maxMint) watchMintLabel.textContent = '并发（1–' + cfg.maxMint + '）';
+  const postCountLabel = document.getElementById('postCountLabel');
+  if (postCountLabel && Number.isInteger(cfg.maxVisits) && cfg.maxVisits >= 1) {
+    postCountLabel.textContent = '目标有效净增次数（1–' + cfg.maxVisits + '）';
+  }
+  const postConcLabel = document.getElementById('postConcLabel');
+  if (postConcLabel && Number.isInteger(cfg.maxPostConcurrency) && cfg.maxPostConcurrency >= 1) {
+    postConcLabel.textContent = '并发访问通道（1–' + cfg.maxPostConcurrency + '）';
+  }
+  if (!postConcInput.dataset.touched && Number.isInteger(cfg.defaultPostConcurrency) && cfg.defaultPostConcurrency >= 1) {
+    postConcInput.value = String(cfg.defaultPostConcurrency);
+  }
+
+  let hasSavedMint = false;
+  try { hasSavedMint = Boolean(localStorage.getItem('bsl_pref_mint')); } catch (e) {}
+  if (!mintEdited && !hasSavedMint && Number.isInteger(cfg.defaultMint) && cfg.defaultMint >= 1) {
+    mintInput.value = String(cfg.defaultMint);
+  }
+  if (!watchMint.dataset.touched && Number.isInteger(cfg.defaultMint) && cfg.defaultMint >= 1) {
+    watchMint.value = String(cfg.defaultMint);
+  }
+  if (cfg.proxies) renderProxyInfo(cfg.proxies);
+  syncPresetHighlights();
+}
+
+document.getElementById('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  showError('');
+  startBtn.disabled = true;
+  try {
+    const rawRoom = roomIdInput.value.trim();
+    const roomId = extractRoomIdClient(rawRoom);
+    if (!roomId) {
+      showError('请填写至少 6 位数字的房间 ID 或粘贴音频直播间链接');
+      startBtn.disabled = false;
+      return;
+    }
+    const res = await fetch('/api/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        roomId,
+        threads: Number(threadsInput.value),
+        duration: Number(durationInput.value || 0),
+        headed: headedInput.checked,
+        packet: packetInput.checked,
+        parallel: packetInput.checked && parallelInput.checked,
+        mint: Number(mintInput.value),
+      }),
+    });
+    const data = await res.json();
+    if (!data.ok) showError(data.error || '启动失败');
+    await refreshStatus(true);
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    startBtn.disabled = false;
+  }
+});
+
+stopBtn.addEventListener('click', async () => {
+  showError('');
+  stopBtn.disabled = true;
+  try {
+    const res = await fetch('/api/stop', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    const data = await res.json();
+    if (!data.ok) showError(data.error || '停止失败');
+    await refreshStatus(true);
+  } catch (e) {
+    showError(e.message);
+  }
+});
+
+// ==================== 帖子访问模块 ====================
+
+function showPostError(text) {
+  postError.hidden = !text;
+  postError.textContent = text || '';
+}
+
+function renderPost(state) {
+  const post = state && state.postVisit ? state.postVisit : {};
+  postStart.disabled = !!post.running;
+  postStop.disabled = !post.running;
+  postStop.textContent = post.stopping ? '停止中…' : '停止';
+  const hasErr = !post.running && (Boolean(post.error) || post.phase === 'error');
+  const isDoneOk = !post.running && !hasErr && post.phase === 'valid' && post.ok;
+  postState.className = 'hint-box' + (hasErr ? ' is-err' : (isDoneOk ? ' is-ok' : ''));
+  if (post.error && !post.running) postState.textContent = post.error;
+  else postState.textContent = post.message || '待命中 · 启动后右侧实时展示有效增长进度。';
+}
+
+function renderPostCards(state) {
+  const saved = (state && Array.isArray(state.postCards) ? state.postCards : []).filter((row) => row && row.running);
+  activePostCount = saved.length;
+  navPostCount.textContent = String(saved.length);
+  secPostBadge.className = 'sec-badge' + (saved.length ? ' is-live' : '');
+  secPostBadge.textContent = saved.length ? '进行中' : '空闲';
+  syncStageVisibility();
+
+  if (!saved.length) {
+    postCardKey = '';
+    postGrid.replaceChildren();
+    const empty = document.createElement('div');
+    empty.className = 'empty-bar';
+    const txt = document.createElement('span');
+    txt.textContent = '当前没有正在执行的帖子访问任务 · 任务完成后自动收起不留历史残卡';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-quick-btn';
+    btn.dataset.openForm = 'post';
+    btn.textContent = '发起访问';
+    empty.append(txt, btn);
+    postGrid.appendChild(empty);
+    return;
+  }
+
+  const nextKey = saved.map((row) => [
+    row.postId, row.title, row.visits, row.targetCount, row.concurrency, row.initialViewCount,
+    row.viewCount, row.ua, row.phase, row.message, row.error,
+    row.running ? 1 : 0, row.stopping ? 1 : 0,
+  ].join('|')).join('~');
+  if (nextKey === postCardKey && postGrid.querySelector('.card')) return;
+  postCardKey = nextKey;
+  postGrid.replaceChildren();
+
+  for (const row of saved) {
+    const phase = row.running ? (row.phase || 'opening') : (row.phase || 'valid');
+    const phaseClass = phase === 'opening' ? 'loading' : (phase || 'valid');
+    const card = document.createElement('article');
+    card.className = 'card is-' + phaseClass;
+    card.dataset.post = row.postId;
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const ident = document.createElement('div');
+    ident.className = 'card-identity';
+    const fb = document.createElement('div');
+    fb.className = 'cover-fallback';
+    fb.textContent = 'POST';
+
+    const titles = document.createElement('div');
+    titles.className = 'card-titles';
+    const h3 = document.createElement('h3');
+    h3.textContent = row.title || ('帖子 ' + row.postId);
+    const sub = document.createElement('div');
+    sub.className = 'card-subline';
+    const openA = document.createElement('a');
+    openA.className = 'link-chip';
+    openA.href = row.url || ('https://www.binance.com/zh-CN/square/post/' + row.postId);
+    openA.target = '_blank';
+    openA.rel = 'noopener noreferrer';
+    openA.textContent = 'ID ' + row.postId + ' ↗';
+    sub.appendChild(openA);
+    if (row.concurrency) {
+      const concSpan = document.createElement('span');
+      concSpan.textContent = row.concurrency + ' 路并发';
+      sub.appendChild(concSpan);
+    }
+    if (row.lastAt) {
+      const ts = document.createElement('span');
+      ts.textContent = '更新于 ' + fmtLocalClock(row.lastAt);
+      sub.appendChild(ts);
+    }
+    titles.append(h3, sub);
+    ident.append(fb, titles);
+
+    const headRight = document.createElement('div');
+    headRight.className = 'card-head-right';
+    const phaseEl = document.createElement('span');
+    phaseEl.className = 'phase ' + phaseClass;
+    phaseEl.textContent = row.stopping
+      ? '停止中…'
+      : (row.running && phase === 'valid' ? '访问中' : (POST_PHASE[phase] || '访问中'));
+    headRight.appendChild(phaseEl);
+
+    if (row.running) {
+      const stop = document.createElement('button');
+      stop.className = 'danger';
+      stop.type = 'button';
+      stop.style.padding = '3px 9px';
+      stop.style.fontSize = '0.76rem';
+      stop.dataset.postStop = row.postId;
+      stop.disabled = !!row.stopping;
+      stop.textContent = row.stopping ? '停止中…' : '停止';
+      headRight.appendChild(stop);
+    }
+    head.append(ident, headRight);
+
+    const doneVal = Number(row.visits) || 0;
+    const tgtVal = Number(row.targetCount) || 0;
+    const pct = tgtVal > 0 ? Math.min(100, Math.round((doneVal / tgtVal) * 100)) : 0;
+
+    let prog = null;
+    if (tgtVal > 0) {
+      prog = document.createElement('div');
+      prog.className = 'progress-box';
+      const progHead = document.createElement('div');
+      progHead.className = 'progress-head';
+      const progLeft = document.createElement('div');
+      progLeft.className = 'progress-primary';
+      const stg = document.createElement('strong');
+      stg.textContent = '+' + doneVal;
+      const spTgt = document.createElement('span');
+      spTgt.textContent = '/ 目标 +' + tgtVal + ' 次';
+      const pctEl = document.createElement('span');
+      pctEl.className = 'progress-pct';
+      pctEl.textContent = pct + '%';
+      progLeft.append(stg, spTgt, pctEl);
+
+      const progRight = document.createElement('div');
+      progRight.className = 'progress-meta';
+      const viewFlow = row.initialViewCount != null && row.viewCount != null
+        ? (row.initialViewCount + ' → ' + row.viewCount)
+        : (row.viewCount != null ? String(row.viewCount) : '—');
+      progRight.innerHTML = '<span>广场浏览量 <b>' + viewFlow + '</b></span>';
+      progHead.append(progLeft, progRight);
+
+      const track = document.createElement('div');
+      track.className = 'progress-track';
+      const barIn = document.createElement('div');
+      barIn.className = 'progress-bar-in';
+      barIn.style.width = pct + '%';
+      track.appendChild(barIn);
+      prog.append(progHead, track);
+    }
+
+    const stats = document.createElement('div');
+    stats.className = 'stats post-stats';
+    for (const [lbl, val, hi] of [
+      ['本次有效净增', '+' + doneVal, true],
+      ['广场实时浏览', row.viewCount != null ? String(row.viewCount) : '—', false],
+      ['最近桌面指纹', row.ua || '—', false],
+    ]) {
+      const c = document.createElement('div');
+      c.className = 'stat' + (hi ? ' highlight' : '');
+      const s = document.createElement('span');
+      s.textContent = lbl;
+      const b = document.createElement('b');
+      b.textContent = val;
+      c.append(s, b);
+      stats.appendChild(c);
+    }
+
+    const msg = document.createElement('p');
+    msg.className = 'msg';
+    msg.textContent = row.error && !row.running ? row.error : (row.message || '正在执行并发访问…');
+
+    card.appendChild(head);
+    if (prog) card.appendChild(prog);
+    card.append(stats, msg);
+    postGrid.appendChild(card);
+  }
+}
+
+postConcInput.addEventListener('input', () => { postConcInput.dataset.touched = '1'; });
+
+document.getElementById('postForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  showPostError('');
+  postStart.disabled = true;
+  try {
+    const res = await fetch('/api/post/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        url: postUrlInput.value.trim(),
+        count: Number(postCountInput.value),
+        concurrency: Number(postConcInput.value),
+      }),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      showPostError(data.error || '访问失败');
+      postStart.disabled = false;
+      return;
+    }
+    await refreshStatus(true);
+  } catch (e) {
+    showPostError(e.message);
+    postStart.disabled = false;
+  }
+});
+
+async function requestStopPost() {
+  showPostError('');
+  postStop.disabled = true;
+  try {
+    const res = await fetch('/api/post/stop', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      showPostError(data.error || '停止失败');
+      postStop.disabled = false;
+    }
+    await refreshStatus(true);
+    return !!data.ok;
+  } catch (e) {
+    postStop.disabled = false;
+    showPostError(e.message);
+    return false;
+  }
+}
+
+postStop.addEventListener('click', () => {
+  requestStopPost();
+});
+
+postGrid.addEventListener('click', (event) => {
+  const btn = event.target.closest('button[data-post-stop]');
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = '停止中…';
+  requestStopPost().then((ok) => {
+    if (!ok && btn.isConnected) {
+      btn.disabled = false;
+      btn.textContent = '停止';
+    }
+  });
+});
+
+// ==================== 代理池模块 ====================
+
+function showProxyError(text) {
+  proxyError.hidden = !text;
+  proxyError.textContent = text || '';
+}
+
+async function submitProxies(rawText) {
+  showProxyError('');
+  proxySave.disabled = true;
+  proxyClear.disabled = true;
+  try {
+    const res = await fetch('/api/proxies', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: rawText }),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      showProxyError(data.error || '保存代理失败');
+      return;
+    }
+    proxyText.value = '';
+    renderProxyInfo(data);
+    await refreshStatus(true);
+  } catch (e) {
+    showProxyError(e.message || '保存代理失败');
+  } finally {
+    proxySave.disabled = false;
+    proxyClear.disabled = false;
+  }
+}
+
+proxySave.addEventListener('click', () => submitProxies(proxyText.value));
+proxyClear.addEventListener('click', () => submitProxies(''));
+
+// ==================== 开播监控模块（严守 AGENTS.md：卡片只在右侧 #watchBoard，徽章 watch-phase is-*） ====================
+
+function showWatchError(text) {
+  watchError.hidden = !text;
+  watchError.textContent = text || '';
+}
+
+function watchPhaseLabel(phase) {
+  if (phase === 'live') return '直播中';
+  if (phase === 'idle') return '待开播';
+  if (phase === 'off') return '已停用';
+  return '探测中';
+}
+
+function watchAvatarText(w) {
+  const name = String(w.displayName || w.username || w.squareUid || '?').replace(/^@/, '');
+  return name.slice(0, 2).toUpperCase();
+}
+
+function clearWatchEdit() {
+  watchEditId.value = '';
+  watchEditHint.hidden = true;
+  watchEditDot.hidden = true;
+  watchModule.classList.remove('is-editing');
+  watchStart.textContent = '添加监控';
+  watchInput.value = '';
+  watchExpireDays.value = '0';
+  syncPresetHighlights();
+}
+
+function beginWatchEdit(id) {
+  const w = lastWatchers.find((row) => row.id === id);
+  if (!w) {
+    showWatchError('未找到该监控项');
+    return;
+  }
+  activateFormTab('watch', true);
+  showWatchError('');
+  watchEditId.value = w.id;
+  watchEditDot.hidden = false;
+  watchEditHint.hidden = false;
+  watchEditHint.textContent = '正在编辑「' + (w.displayName || w.username || w.squareUid) + '」，调整参数后点保存立即生效。';
+  watchModule.classList.add('is-editing');
+  watchStart.textContent = '保存修改';
+  watchInput.value = w.input || w.username || w.squareUid || '';
+  watchThreads.value = String(w.threads);
+  watchMint.value = String(w.mint);
+  watchMint.dataset.touched = '1';
+  watchPoll.value = String(w.pollSec);
+  watchExpireDays.value = String(w.expireDays || 0);
+  watchHeaded.checked = !!w.headed;
+  syncPresetHighlights();
+  watchThreads.focus();
+}
+
+function paintWatchers(watchers) {
+  lastWatchers = Array.isArray(watchers) ? watchers : [];
+  if (watchEditId.value && !lastWatchers.some((w) => w.id === watchEditId.value)) clearWatchEdit();
+
+  const liveN = lastWatchers.filter((w) => w.enabled && w.runtime && w.runtime.phase === 'live').length;
+  const onN = lastWatchers.filter((w) => w.enabled).length;
+  navWatchCount.textContent = String(lastWatchers.length);
+  secWatchBadge.className = 'sec-badge' + (liveN > 0 ? ' is-live' : '');
+  secWatchBadge.textContent = !lastWatchers.length
+    ? '0 位'
+    : (liveN ? ('直播中 ' + liveN + ' / 共 ' + lastWatchers.length + ' 位') : ('值守中 ' + onN + ' / ' + lastWatchers.length + ' 位'));
+
+  kpiWatchVal.innerHTML = lastWatchers.length + ' <small>位</small>';
+  kpiWatchTag.className = 'kpi-tag' + (liveN > 0 ? ' is-ok' : (onN > 0 ? ' is-brand' : ''));
+  kpiWatchTag.textContent = !lastWatchers.length ? '未配置' : (liveN > 0 ? (liveN + ' 直播中') : (onN + ' 值守中'));
+
+  const key = lastWatchers.map((w) => {
+    const rt = w.runtime || {};
+    const lastEv = Array.isArray(rt.events) && rt.events.length ? rt.events[rt.events.length - 1] : null;
+    return [
+      w.id, w.enabled, w.threads, w.mint, w.pollSec, w.expireDays || 0, w.expireInSec, w.headed ? 1 : 0,
+      rt.phase, rt.roomId, rt.hanging, rt.onlineCount, rt.title, rt.lastCheckAt, rt.lastError, rt.pausedUntil,
+      lastEv ? (lastEv.t + lastEv.message) : '',
+      watchEditId.value,
+    ].join(':');
+  }).join('|');
+  if (key === watchPaintKey) return;
+  watchPaintKey = key;
+
+  if (!lastWatchers.length) {
+    watchSummary.textContent = '尚未添加监控主播 · 添加后在右侧面板统一管理。';
+  } else {
+    watchSummary.textContent = '共监控 ' + lastWatchers.length + ' 位主播（启用 ' + onN + ' 位，当前开播 ' + liveN + ' 位）。';
+  }
+
+  watchBoard.replaceChildren();
+  if (!lastWatchers.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-bar';
+    const txt = document.createElement('span');
+    txt.textContent = '暂无监控主播 · 添加主播主页或用户名后，系统将全天候自动探测开播并派入游客';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sec-quick-btn';
+    btn.dataset.openForm = 'watch';
+    btn.textContent = '添加首位主播';
+    empty.append(txt, btn);
+    watchBoard.appendChild(empty);
+    return;
+  }
+
+  for (const w of lastWatchers) {
+    const rt = w.runtime || {};
+    const phase = rt.phase || 'unknown';
+    const card = document.createElement('article');
+    card.className = 'card is-watch-' + phase;
+    card.dataset.watchId = w.id;
+
+    // 1. 头部：头像 + 主播名/账号/最近探测 + 独立不压缩的 watch-phase 胶囊
+    const head = document.createElement('div');
+    head.className = 'card-head';
+
+    const ident = document.createElement('div');
+    ident.className = 'card-identity';
+    const avatar = document.createElement('div');
+    avatar.className = 'watch-avatar';
+    avatar.textContent = watchAvatarText(w);
+
+    const titles = document.createElement('div');
+    titles.className = 'card-titles';
+    const h3 = document.createElement('h3');
+    h3.textContent = w.displayName || w.username || w.squareUid;
+    h3.title = h3.textContent;
+
+    const sub = document.createElement('div');
+    sub.className = 'card-subline';
+    const handleText = w.username ? ('@' + w.username) : (w.squareUid || '—');
+    if (w.username) {
+      const profLink = document.createElement('a');
+      profLink.className = 'link-chip';
+      profLink.href = 'https://www.binance.com/zh-CN/square/profile/' + encodeURIComponent(w.username);
+      profLink.target = '_blank';
+      profLink.rel = 'noopener noreferrer';
+      profLink.textContent = handleText + ' ↗';
+      sub.appendChild(profLink);
+    } else {
+      const sp = document.createElement('span');
+      sp.textContent = handleText;
+      sub.appendChild(sp);
+    }
+    if (rt.lastCheckAt) {
+      const chk = document.createElement('span');
+      chk.textContent = '探测 ' + fmtLocalClock(rt.lastCheckAt);
+      sub.appendChild(chk);
+    }
+    titles.append(h3, sub);
+    ident.append(avatar, titles);
+
+    const headRight = document.createElement('div');
+    headRight.className = 'card-head-right';
+    const phaseEl = document.createElement('span');
+    // 严守契约：使用 watch-phase is-*，绝不使用裸 .idle
+    phaseEl.className = 'watch-phase is-' + phase;
+    phaseEl.textContent = watchPhaseLabel(phase);
+    headRight.appendChild(phaseEl);
+
+    head.append(ident, headRight);
+    card.appendChild(head);
+
+    // 2. 若正在直播：高亮展示当前直播间与派号状态
+    if (phase === 'live') {
+      const liveBar = document.createElement('div');
+      liveBar.className = 'watch-live-banner';
+      const roomTxt = document.createElement('span');
+      roomTxt.textContent = (rt.title ? ('「' + rt.title + '」 · ') : '')
+        + (rt.onlineCount != null ? ('在线 ' + rt.onlineCount + ' · ') : '')
+        + (rt.hanging ? '已自动派入挂机' : (rt.pausedUntil ? '异常冷却暂停' : '准备派入'));
+      liveBar.appendChild(roomTxt);
+      if (rt.roomId) {
+        const roomLink = document.createElement('a');
+        roomLink.className = 'link-chip';
+        roomLink.href = 'https://www.binance.com/zh-CN/square/audio?id=' + encodeURIComponent(rt.roomId);
+        roomLink.target = '_blank';
+        roomLink.rel = 'noopener noreferrer';
+        roomLink.textContent = '房间 ' + rt.roomId + ' ↗';
+        liveBar.appendChild(roomLink);
+      }
+      card.appendChild(liveBar);
+    }
+
+    // 3. 参数四宫格
+    const stats = document.createElement('div');
+    stats.className = 'stats watch-stats';
+    for (const [label, value] of [
+      ['派入游客', w.threads + ' 人'],
+      ['并发通道', String(w.mint) + (w.headed ? ' · 有头' : '')],
+      ['探测频率', w.pollSec + ' 秒'],
+      ['监控周期', fmtExpireLeft(w.expireInSec, w.expireDays)],
+    ]) {
+      const cell = document.createElement('div');
+      cell.className = 'stat';
+      const sp = document.createElement('span');
+      sp.textContent = label;
+      const b = document.createElement('b');
+      b.textContent = value;
+      cell.append(sp, b);
+      stats.appendChild(cell);
+    }
+    card.appendChild(stats);
+
+    // 4. 最近事件或异常提示
+    const events = Array.isArray(rt.events) ? rt.events : [];
+    const lastEv = events.length ? events[events.length - 1] : null;
+    if (rt.lastError || rt.pausedUntil || lastEv) {
+      const evLine = document.createElement('p');
+      evLine.className = 'event-line';
+      if (rt.lastError) {
+        evLine.style.color = 'var(--bad-text)';
+        evLine.textContent = '异常：' + rt.lastError;
+      } else if (rt.pausedUntil) {
+        evLine.style.color = 'var(--warn-text)';
+        evLine.textContent = '冷却暂停中，将于 ' + fmtLocalClock(rt.pausedUntil) + ' 自动恢复派号';
+      } else if (lastEv) {
+        evLine.textContent = fmtLocalClock(lastEv.t) + ' · ' + lastEv.message;
+      }
+      card.appendChild(evLine);
+    }
+
+    // 5. 底部操作栏
+    const foot = document.createElement('div');
+    foot.className = 'card-foot';
+    const statusHint = document.createElement('span');
+    statusHint.className = 'msg';
+    statusHint.textContent = !w.enabled
+      ? '已暂停自动探测'
+      : (watchEditId.value === w.id ? '正在左侧编辑此项…' : '自动轮询值守中');
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    const checkBtn = document.createElement('button');
+    checkBtn.type = 'button';
+    checkBtn.textContent = '立即检测';
+    checkBtn.dataset.watchCheck = w.id;
+    checkBtn.disabled = !w.enabled;
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.textContent = '修改';
+    editBtn.dataset.watchEdit = w.id;
+
+    const enBtn = document.createElement('button');
+    enBtn.type = 'button';
+    enBtn.textContent = w.enabled ? '停用' : '启用';
+    enBtn.dataset.watchEnable = w.id;
+    enBtn.dataset.on = w.enabled ? '0' : '1';
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'danger';
+    delBtn.textContent = '删除';
+    delBtn.dataset.watchDel = w.id;
+
+    actions.append(checkBtn, editBtn, enBtn, delBtn);
+    foot.append(statusHint, actions);
+    card.appendChild(foot);
+    watchBoard.appendChild(card);
+  }
+}
+
+let watchRefreshFlight = null;
+let watchRefreshQueued = false;
+async function refreshLiveWatch(force = false) {
+  if (watchRefreshFlight) {
+    if (force) watchRefreshQueued = true;
+    await watchRefreshFlight;
+    if (!watchRefreshQueued) return;
+  }
+  watchRefreshQueued = false;
+  watchRefreshFlight = (async () => {
+    const res = await fetch('/api/live-watch', { cache: 'no-store' });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || '读取监控失败');
+    paintWatchers(data.watchers || []);
+  })().finally(() => {
+    watchRefreshFlight = null;
+  });
+  await watchRefreshFlight;
+  if (watchRefreshQueued) return refreshLiveWatch(false);
+}
+
+watchForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  showWatchError('');
+  const editingId = watchEditId.value.trim();
+  watchStart.disabled = true;
+  try {
+    const payload = {
+      input: watchInput.value.trim(),
+      threads: Number(watchThreads.value),
+      mint: Number(watchMint.value),
+      pollSec: Number(watchPoll.value),
+      expireDays: Number(watchExpireDays.value || 0),
+      headed: !!watchHeaded.checked,
+    };
+    if (editingId) {
+      payload.id = editingId;
+      const prev = lastWatchers.find((w) => w.id === editingId);
+      if (prev) payload.enabled = prev.enabled;
+    } else {
+      payload.enabled = true;
+    }
+    const res = await fetch('/api/live-watch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!data.ok) {
+      showWatchError(data.error || (editingId ? '保存失败' : '添加失败'));
+      return;
+    }
+    clearWatchEdit();
+    await refreshLiveWatch(true);
+  } catch (e) {
+    showWatchError(e.message);
+  } finally {
+    watchStart.disabled = false;
+  }
+});
+
+watchCancel.addEventListener('click', () => {
+  clearWatchEdit();
+  showWatchError('');
+});
+
+watchBoard.addEventListener('click', async (event) => {
+  const edit = event.target.closest('button[data-watch-edit]');
+  const check = event.target.closest('button[data-watch-check]');
+  const en = event.target.closest('button[data-watch-enable]');
+  const del = event.target.closest('button[data-watch-del]');
+  if (edit) {
+    beginWatchEdit(edit.dataset.watchEdit);
+    return;
+  }
+  const activeBtn = check || en || del;
+  try {
+    if (check) {
+      check.disabled = true;
+      const res = await fetch('/api/live-watch/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: check.dataset.watchCheck }),
+      });
+      const data = await res.json();
+      if (!data.ok) showWatchError(data.error || '检测失败');
+    } else if (en) {
+      en.disabled = true;
+      const res = await fetch('/api/live-watch/enable', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: en.dataset.watchEnable, enabled: en.dataset.on === '1' }),
+      });
+      const data = await res.json();
+      if (!data.ok) showWatchError(data.error || '切换失败');
+    } else if (del) {
+      if (!confirm('确认删除这条主播监控？若该主播正在挂机，将同步停止挂机。')) return;
+      del.disabled = true;
+      if (watchEditId.value === del.dataset.watchDel) clearWatchEdit();
+      const res = await fetch('/api/live-watch/remove', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: del.dataset.watchDel }),
+      });
+      const data = await res.json();
+      if (!data.ok) showWatchError(data.error || '删除失败');
+    } else return;
+    await refreshLiveWatch(true);
+  } catch (e) {
+    showWatchError(e.message);
+  } finally {
+    if (activeBtn && activeBtn.isConnected) {
+      if (check) {
+        const w = lastWatchers.find((row) => row.id === check.dataset.watchCheck);
+        check.disabled = !(w && w.enabled);
+      } else {
+        activeBtn.disabled = false;
+      }
+    }
+  }
+});
+
+watchMint.addEventListener('input', () => { watchMint.dataset.touched = '1'; });
+
+// ==================== 打赏地址一键复制 ====================
+
+const donateAddrEl = document.getElementById('donateAddr');
+const copyDonateBtn = document.getElementById('copyDonateBtn');
+let donateCopyTimer = null;
+
+async function copyDonateAddress() {
+  const addr = 'TPJSPviHoXFsPfnjzmTbAZxpJNYvkVGksR';
+  let copied = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(addr);
+      copied = true;
+    } catch (e) {}
+  }
+  if (!copied) {
+    const ta = document.createElement('textarea');
+    ta.value = addr;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  if (copyDonateBtn) {
+    copyDonateBtn.textContent = copied ? '✓ 已复制地址' : '请手动复制地址';
+    copyDonateBtn.classList.toggle('is-copied', copied);
+    if (donateCopyTimer) clearTimeout(donateCopyTimer);
+    donateCopyTimer = setTimeout(() => {
+      copyDonateBtn.textContent = '复制 TRC20 地址';
+      copyDonateBtn.classList.remove('is-copied');
+    }, 2200);
+  }
+}
+if (copyDonateBtn) copyDonateBtn.addEventListener('click', copyDonateAddress);
+if (donateAddrEl) donateAddrEl.addEventListener('click', copyDonateAddress);
+
+// ==================== 初始化与定时轮询 ====================
+
+loadConfig().catch((e) => showError(e.message));
+refreshStatus()
+  .then(() => refreshRooms())
+  .then(() => refreshLiveWatch())
+  .catch((e) => showError(e.message));
+
+setInterval(() => {
+  refreshStatus().catch(() => {});
+  refreshLiveWatch().catch(() => {});
+}, 2000);
+setInterval(() => { refreshRooms().catch(() => {}); }, 15000);
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# 依赖与本地运行缓存（严禁提交 Cookie / WAF 种子 / 代理池配置）
+node_modules/
+tmp/
+.chrome-profile*/
+live_token_response*.json
+data/
+__pycache__/
+*.log
+*.tmp
+
+# 看板与任务运行状态文件
+.dashboard-status*.json
+.dashboard-status*.json.tmp
+.dashboard-stop-*
+.dashboard-threads-*
+.post-visit-status.json
+.post-visit-stop
+.post-visit-counts*.json
+.post-visit-counts*.tmp
+
+# 内部开发辅助与早期单次调试脚本（不纳入开源仓库）
+AGENTS.md
+CLAUDE.md
+.cursor/
+binance_square_audio_fetcher.py
+binance_square_visitor_capture.js
+binance_square_visitor_capture.py
+
+# 系统杂项
+.DS_Store
+Thumbs.db
