@@ -11,6 +11,7 @@ TPJSPviHoXFsPfnjzmTbAZxpJNYvkVGksR
 **纯匿名游客版**币安广场（Binance Square）音频直播与内容生态本地 Web 控制台。**无需登录任何币安账号**，零前端构建步骤，开箱即用支持**音频直播间游客极速进房与常驻保活**、**主播开播自动值守监控**、**广场帖子 / 长文 / 视频 / 回放浏览量增长**以及 **HTTP 代理池多 IP 分流**。
 
 ---
+![Uploading image.png…]()
 
 ## 核心特性
 
